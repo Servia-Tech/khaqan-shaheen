@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An AI voice agent on your own phone system: latency, handover and fallback | Khaqan Shaheen</title>
+<meta name="description" content="How I design an AI agent that answers inbound calls on the company&#x27;s own telephony: a latency budget, barge-in, a handover that never traps the caller…">
+<meta name="author" content="Khaqan Shaheen">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="alternate" type="application/rss+xml" title="Khaqan Shaheen: articles, tutorials and notes" href="https://khaqanshaheen.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaqan Shaheen">
+<meta property="og:title" content="An AI voice agent on your own phone system: latency, handover and fallback | Khaqan Shaheen">
+<meta property="og:description" content="How I design an AI agent that answers inbound calls on the company&#x27;s own telephony: a latency budget, barge-in, a handover that never traps the caller…">
+<meta property="og:url" content="https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html">
+<meta property="og:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An AI voice agent on your own phone system: latency, handover and fallback | Khaqan Shaheen">
+<meta name="twitter:description" content="How I design an AI agent that answers inbound calls on the company&#x27;s own telephony: a latency budget, barge-in, a handover that never traps the caller…">
+<meta name="twitter:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="Khaqan Shaheen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html#article", "headline": "An AI voice agent on your own phone system: latency, handover and fallback", "description": "How I design an AI agent that answers inbound calls on the company's own telephony: a latency budget, barge-in, a handover that never traps the caller, and a fallback that restores the old routing in one step.", "url": "https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html", "mainEntityOfPage": "https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "wordCount": 1335, "keywords": "voice-agent, telephony, ai-agent, python, voip", "image": "https://khaqanshaheen.com/assets/img/og-image.png", "author": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://github.com/Servia-Tech", "https://sessionize.com/khaqan-shaheen/"]}, "publisher": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://github.com/Servia-Tech", "https://sessionize.com/khaqan-shaheen/"]}, "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaqanshaheen.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://khaqanshaheen.com/writing/"}, {"@type": "ListItem", "position": 3, "name": "Tutorials", "item": "https://khaqanshaheen.com/tutorials/"}, {"@type": "ListItem", "position": 4, "name": "An AI voice agent on your own phone system: latency, handover and fallback", "item": "https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html"}]}, {"@type": "FAQPage", "@id": "https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html#faq", "mainEntity": [{"@type": "Question", "name": "Should the agent pretend to be a person?", "acceptedAnswer": {"@type": "Answer", "text": "No. Say at the start that it is an automated assistant and that a person is available. Callers forgive a machine that is honest about being a machine. They do not forgive one that wastes their time pretending."}}, {"@type": "Question", "name": "Is a hosted voice service ever the right choice?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, when you do not administer your own phone platform or have nobody to run the service. The design here is the same either way. What changes is who owns the dial plan, where the audio travels and how the cost grows with call volume."}}, {"@type": "Question", "name": "How do you know it is working?", "acceptedAnswer": {"@type": "Answer", "text": "By the handover rate, the first-audio latency and a weekly read of the real handovers, not by how good the demo sounded. If the handover rate is falling because callers are being resolved, that is progress. If it is falling because callers are giving up, the latency numbers will show it."}}]}]}</script>
+<script defer src="/assets/js/analytics.js"></script>
+<link rel="stylesheet" href="/assets/css/journey.css">
+<script defer src="/assets/js/journey.js"></script>
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/assets/js/editorial.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img class="mark" src="../assets/img/brand/icon-64.png" width="28" height="28" alt="">Khaqan<span>.</span> Shaheen</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../writing/">Writing</a>
+      <a href="../services.html">Services</a>
+      <a href="../zero-screen-erp/">Zero-Screen ERP</a>
+      <a href="../career-advice.html">Career advice</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../booking.html">Book a session</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../writing/">Writing</a> / <a href="./">Tutorials</a></div>
+<article class="article">
+<h1>An AI voice agent on your own phone system: latency, handover and fallback</h1>
+<p class="meta">Tutorial by Khaqan Shaheen. Published 9 December 2026. About 1,335 words. Topics: voice-agent, telephony, ai-agent, python, voip.</p>
+<p class="answer">An inbound call reaches the phone platform, which streams the caller's audio to a service you control. That service transcribes it, asks a language model for the next reply, speaks the reply back, and hands the call to a person whenever it cannot help. The model is the easy part. Latency, handover and the off switch decide whether callers experience help or a broken phone.</p>
+<p>I built one for a manufacturing group in the UAE, on telephony that sits inside my own IT function rather than with an outside supplier. What follows is the shape of that design in generic Python, not production code, and it applies to any platform that can route a call to a service you run.</p>
+<h2>Step 1: decide why the agent exists</h2>
+<p>Start with the calls that are pure loss. For a manufacturer selling across several time zones, that is the call that rings out after hours. The caller does not leave a voicemail. They call the next supplier, and nobody ever records that the call happened, so the loss is invisible.</p>
+<p>Introduce the agent where an unanswered call is already the worst outcome. If it is only slightly better than a ring tone there, you have lost nothing. If it were placed in front of your best customers' direct lines first, a bad day would cost real relationships.</p>
+<h2>Step 2: run it on your own platform if you can</h2>
+<p>Most teams buy a hosted voice service and point their numbers at someone else's cloud. That means a cost per minute, caller audio leaving your estate, and a dependency on a supplier's roadmap. If you administer the phone system yourself, you can build the agent onto it instead: numbers, extensions and routing carry on working as they did, and the agent is one more destination in the dial plan.</p>
+<p>This is the reason telephony belongs with IT. Whoever owns the dial plan can put the agent in, take it out, and send calls back to the old routing without raising a ticket with anyone.</p>
+<h2>Step 3: set a latency budget before writing code</h2>
+<p>On chat, a one second pause is invisible. On a call it is a silence, and the caller decides the line is dead. So write the budget down first and measure against it from the first prototype.</p>
+<p>Break one turn into stages: detecting that the caller has finished speaking, transcription, the model's first words, and the first audio of the reply. Each stage gets a share of the budget. The practical rules that came out of this:</p>
+<ul>
+<li>Stream everything. Do not wait for the full transcript, the full model answer or the full audio file.</li>
+<li>Start speaking on the first complete sentence from the model, not the last.</li>
+<li>Keep replies short. A caller will tolerate a short answer. They will not tolerate a paragraph read aloud.</li>
+<li>Use a spoken acknowledgement for anything slow, such as a lookup in the ERP, so the line is never silent.</li>
+</ul>
+<pre><code class="language-python">import asyncio
+import time
+
+TURN_BUDGET_S = 1.2  # first audio out, measured from end of caller speech
+
+async def handle_turn(call, audio_in):
+    t0 = time.monotonic()
+    text = await transcribe(audio_in)              # streaming speech to text
+    first_chunk = True
+    async for sentence in stream_reply(call.history, text):   # model, sentence by sentence
+        await call.speak(sentence)                 # text to speech, played as soon as it exists
+        if first_chunk:
+            call.metrics.record(&quot;first_audio_s&quot;, time.monotonic() - t0)
+            first_chunk = False
+    call.history.append((text, call.last_reply))
+</code></pre>
+<p>Log <code>first_audio_s</code> for every turn. A latency problem you do not measure only turns up as callers hanging up.</p>
+<h2>Step 4: handle barge-in</h2>
+<p>People interrupt. If the agent keeps talking over a caller who says "no, the other order", the call is over. While the agent is speaking, keep listening, and when the caller speaks, stop playback at once and treat the new speech as the next turn. Test this on a poor line, because background noise and echo trigger false interruptions, and an agent that stops at every cough is as bad as one that never stops.</p>
+<h2>Step 5: design the handover first</h2>
+<p>An agent that traps a caller in a loop is worse than the ring tone it replaced. Hand over when any of these is true:</p>
+<ul>
+<li>The caller asks for a person, in any wording, in any of the languages you serve.</li>
+<li>The agent has failed to understand the caller twice in a row.</li>
+<li>The topic is one the agent must not decide: price commitments, complaints, anything with a legal or financial consequence.</li>
+<li>A tool call fails, or the model service does not answer inside the budget.</li>
+</ul>
+<pre><code class="language-python">MAX_MISUNDERSTOOD = 2
+
+def should_hand_over(call, intent):
+    return (
+        intent in {&quot;wants_person&quot;, &quot;complaint&quot;, &quot;price_commitment&quot;}
+        or call.misunderstood &gt;= MAX_MISUNDERSTOOD
+        or call.degraded            # a dependency timed out
+    )
+</code></pre>
+<p>Hand over to a person who can pick up, or to a clear next step: a callback request recorded with the number and the reason. Never to a menu that sends the caller back to the agent.</p>
+<p>Callers to a business in this region speak many languages and accents, often on poor connections. Build the handover test around the worst call you can imagine, not the best.</p>
+<h2>Step 6: write the fallback before the first live number</h2>
+<p>Decide what happens when the agent is down, slow or misbehaving, and test that path before any real call touches the agent. In my design the fallback is the routing the numbers had before the agent existed, and one person can restore it in a minute, without a developer.</p>
+<p>Add a watchdog as well. A health check that places a test call at intervals and alerts when the first audio is late or missing catches the failure that logs do not: the system is up and silent. Silence from an agent looks, from outside, exactly like a business that does not answer.</p>
+<h2>Step 7: log the calls, not the callers</h2>
+<p>You need to review what the agent did, and you need to keep callers' privacy. Record structured outcomes: time, duration, intent, whether it was handed over, first-audio latency per turn, and which fallback fired. Keep the platform's own call records as the source of truth for how many calls were handled. Do not use recordings or transcripts in demonstrations or write-ups, and decide a retention period before you store any audio at all.</p>
+<h2>Step 8: what goes wrong</h2>
+<ul>
+<li>Latency drifts. A model provider slows down at peak time and your turn budget quietly doubles. Alert on the median and the slowest turns, not only on errors.</li>
+<li>Accents and poor lines. Accuracy on a clean test call tells you very little. Review real handovers weekly and look for the pattern.</li>
+<li>Echo and noise. The agent hears its own voice or a workshop in the background and interrupts itself.</li>
+<li>Dependencies. The ERP lookup fails mid-call. Say so plainly, take a callback, and hand over.</li>
+<li>Overreach. The agent answers a question it should have escalated because nobody wrote that case down. Keep a written boundary, and change it whenever a real call shows it was wrong.</li>
+</ul>
+<h2>Common questions</h2>
+<h3>Should the agent pretend to be a person?</h3>
+<p>No. Say at the start that it is an automated assistant and that a person is available. Callers forgive a machine that is honest about being a machine. They do not forgive one that wastes their time pretending.</p>
+<h3>Is a hosted voice service ever the right choice?</h3>
+<p>Yes, when you do not administer your own phone platform or have nobody to run the service. The design here is the same either way. What changes is who owns the dial plan, where the audio travels and how the cost grows with call volume.</p>
+<h3>How do you know it is working?</h3>
+<p>By the handover rate, the first-audio latency and a weekly read of the real handovers, not by how good the demo sounded. If the handover rate is falling because callers are being resolved, that is progress. If it is falling because callers are giving up, the latency numbers will show it.</p>
+<nav class="pager" aria-label="More"><a href="./">&larr; All tutorials</a><a href="../services.html">Work with me &rarr;</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="topics"><a href="../booking.html"><strong>Book a session</strong></a> &middot; <a href="/#contact">Contact</a><br>What I help with: <a href="../zero-screen-erp/"><strong>Zero-Screen ERP</strong></a> &middot; <a href="../fractional-head-of-it-uae.html">Fractional Head of IT</a> &middot; <a href="../ai-automation-consultant-dubai.html">AI automation in operations</a> &middot; <a href="../manual-to-erp-and-ai-automation.html">Manual to ERP with AI</a> &middot; <a href="../erp-consultant-uae-manufacturing.html">ERP for UAE manufacturers</a> &middot; <a href="../odoo-erp-consultant-dubai.html">Odoo ERP consultant, Dubai</a> &middot; <a href="../ai-search-visibility-audit.html">AI search visibility audit</a> &middot; <a href="../senior-it-leadership-roles.html">Senior IT roles</a> &middot; <a href="../khaqan-shaheen-cv.html">CV</a> &middot; <a href="../glossary/">Glossary</a></div>
+    <div>Khaqan Shaheen, Head of IT, Dubai. Written by me, no ghost-written numbers, quote with attribution.</div>
+    <div><a href="https://www.linkedin.com/in/webshaheen" rel="me">LinkedIn</a> &middot; <a href="https://github.com/Servia-Tech" rel="me">GitHub</a> &middot; <a href="https://sessionize.com/khaqan-shaheen/" rel="me">Speaker profile</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../press.html">Press kit</a></div>
+  </div>
+<p class="wrap"><a href="/privacy.html">Privacy and analytics</a></p>
+</footer>
+<script>
+(function () {
+  var n = document.querySelectorAll("[data-u][data-d],[data-href]");
+  for (var i = 0; i < n.length; i++) {
+    var e = n[i], h = e.getAttribute("data-href");
+    if (h) { e.setAttribute("href", h); continue; }
+    var a = e.getAttribute("data-u") + String.fromCharCode(64) + e.getAttribute("data-d");
+    if (e.tagName === "A") {
+      var s = e.getAttribute("data-s"), b = e.getAttribute("data-b"), q = [];
+      if (s) { q.push("subject=" + s); }
+      if (b) { q.push("body=" + b); }
+      e.setAttribute("href", "mailto:" + a + (q.length ? "?" + q.join("&") : ""));
+    }
+    if (e.getAttribute("data-show") === "1") { e.textContent = a; }
+  }
+})();
+</script>
+</body>
+</html>

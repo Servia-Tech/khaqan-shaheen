@@ -7,7 +7,7 @@ A manufacturing group selling into several countries, with four brands, four web
 Enquiries do not arrive during office hours. They arrive when the buyer is thinking about the problem, often late at night or at a weekend, and one that waits until Sunday morning has usually been answered by somebody else first. Enquiries also landed in personal inboxes and on individual phones, so there was no reliable record they had existed. Nobody could say how many the group received, let alone how many were lost.
 
 ## My responsibility
-I designed and built it and I own it. It is one of five AI systems of my design running in daily production at the group.
+I designed and built it and I own it. It is one of more than 15 AI systems of my design running in daily production at the group.
 
 ## Solution
 A conversational agent that answers enquiries on WhatsApp and on the group websites, at any hour, then qualifies the enquiry and creates the lead in the ERP.
@@ -39,5 +39,5 @@ Head of Digital and AI Transformation, IT Director, Senior Leader IT and AI Tran
 
 ## Three interview talking points
 1. "An enquiry at two in the morning gets a proper answer and arrives in the ERP as a qualified lead. That is on WhatsApp and on the websites."
-2. "The five AI systems are not five bolt-ons. Chat runs through one platform serving several numbers and all the websites, so adding a brand is configuration."
+2. "The AI systems are not bolt-ons. Chat runs through one platform serving several numbers and all the websites, so adding a brand is configuration."
 3. "The agent qualifies, it does not commit. Deciding what it must escalate was more of the work than making it talk."

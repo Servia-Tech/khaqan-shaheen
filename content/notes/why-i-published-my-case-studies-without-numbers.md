@@ -9,7 +9,7 @@ tags: [case-studies, measurement, writing, career]
 
 # Why I published my case studies without numbers
 
-Because a number I cannot show how I measured is worse than no number. The scope is honest: six sites, five countries, one ERP, around 150 users, five AI systems in production. The results will get figures when I have measured them, with the method and the date attached.
+Because a number I cannot show how I measured is worse than no number. The scope is honest: six sites, five countries, one ERP, around 150 users, more than 15 AI systems in production. The results will get figures when I have measured them, with the method and the date attached.
 
 ## Put the method beside the number
 

@@ -13,7 +13,7 @@ Because a language model is confidently wrong in a way a broken scanner never is
 
 ## The boundary around the agent
 
-The five systems I have in production all follow the same pattern, and it was a decision rather than an accident. The OCR pipeline creates draft bills. The sales agent creates leads and hands anything commercial to a person. The others draft and suggest. Between each model and anything that has consequences, there is a queue with a human on the other end of it.
+The 15+ systems I have in production all follow the same pattern, and it was a decision rather than an accident. The OCR pipeline creates draft bills. The sales agent creates leads and hands anything commercial to a person. The others draft and suggest. Between each model and anything that has consequences, there is a queue with a human on the other end of it.
 
 The first reason is the failure mode. A scanner that breaks gives you a blank page or an error. A model that breaks gives you a plausible answer in a full sentence, with a reason attached. You cannot catch that with an exception handler, because nothing was thrown. You catch it with a person who knows what a bill from that supplier normally looks like, or what a serious enquiry sounds like. The second reason is cost. Checking a draft takes a person a moment. Unwinding a posted entry across two companies' books, or apologising to a customer for a price the bot invented, takes a morning and a phone call. When review is that much cheaper than the mistake, the queue pays for itself the first time it catches one.
 

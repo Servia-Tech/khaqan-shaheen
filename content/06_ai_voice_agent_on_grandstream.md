@@ -7,7 +7,7 @@ A manufacturing group with telephony across six sites, running on Avaya and Gran
 Calls outside office hours went unanswered. In a business selling into five countries, "outside office hours" covers a large part of the working week somewhere. A caller who reaches a ring tone does not leave a voicemail. They call the next supplier. There was also no record the call had happened, so the loss was invisible: you cannot review a report of calls nobody answered and nobody logged. Chat had already been solved. Voice is where people still go when the enquiry is urgent, and voice was the gap.
 
 ## My responsibility
-I designed and built it, on a phone platform I already own and administer. It is one of five AI systems of my design in daily production at the group.
+I designed and built it, on a phone platform I already own and administer. It is one of more than 15 AI systems of my design in daily production at the group.
 
 ## Solution
 An AI agent that answers and handles inbound calls on the Grandstream platform. It picks up, holds a conversation, deals with what it can deal with, and takes what it cannot to the right place instead of dropping it.

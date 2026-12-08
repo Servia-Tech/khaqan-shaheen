@@ -7,7 +7,7 @@ A manufacturing group with six sites, buying from suppliers in several countries
 Data entry was the bottleneck between a document arriving and the business knowing about it. A supplier bill sat in a mailbox or a tray until somebody had time, so the payables position was always a few days behind reality. Expense claims were worse, because they arrive as photographs of receipts in whatever condition the person's pocket left them.
 
 ## My responsibility
-I designed and built it. This is one of five AI systems of my own design running in daily production at the group, not a proof of concept and not a vendor product I bought and configured.
+I designed and built it. This is one of more than 15 AI systems of my own design running in daily production at the group, not a proof of concept and not a vendor product I bought and configured.
 
 ## Solution
 A pipeline that reads the document and creates the record in the ERP. A bill or a claim arrives, the pipeline extracts the fields that matter, and an ERP record appears with those values populated and the original document attached.

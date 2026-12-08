@@ -1,15 +1,15 @@
 ---
-title: "Five AI systems in production: what breaks when nobody is watching"
-description: Connections drop, inputs drift and confident wrong answers get through. Running five AI systems in daily production taught me the rules that keep them safe.
+title: "15+ AI systems in production: what breaks when nobody is watching"
+description: Connections drop, inputs drift and confident wrong answers get through. Running more than 15 AI systems in daily production taught me the rules that keep them safe. Five of them are described here.
 date: 2026-09-08
 modified: 2026-09-10
 type: article
 tags: [ai, production-systems, erp]
 ---
 
-# Five AI systems in production: what breaks when nobody is watching
+# 15+ AI systems in production: what breaks when nobody is watching
 
-Five AI systems of my design run in daily production at the group. What breaks when nobody is watching is rarely the model. It is a dropped connection, a confident wrong answer, or a boundary nobody defined. The fix is the same for all five: a person at the edge, a review queue, and an off switch.
+More than 15 AI systems of my design run in daily production at the group. This article walks through five of them, the ones closest to the ERP, but the lessons are the same across the portfolio. What breaks when nobody is watching is rarely the model. It is a dropped connection, a confident wrong answer, or a boundary nobody defined. The fix is the same for all of them: a person at the edge, a review queue, and an off switch.
 
 ## Document OCR into the ERP
 
@@ -51,7 +51,7 @@ This is the system that makes the other chat systems operable. When a rule chang
 
 ## What actually breaks?
 
-Looking across all five, the failures fall into a short list.
+Looking across all of them, the failures fall into a short list.
 
 - Connections drop. WhatsApp sessions, API endpoints, the telephony link. The model is fine and the system is unreachable.
 - Inputs drift. A supplier changes a template, callers start arriving in a language last month's calls did not include, a website form gains a field.
@@ -61,13 +61,13 @@ Looking across all five, the failures fall into a short list.
 
 None of these is a model problem. They are operations problems.
 
-## The rules I apply to all five
+## The rules I apply to every system
 
 Every system creates or flags, and a person decides. OCR creates a record for finance to approve. Verification raises an exception for a person to clear. The sales agent creates a lead for a salesperson. The voice agent hands over. Nothing posts, commits or promises on its own.
 
 Each has a written boundary: what it answers, what it refuses, what it escalates, and to whom. That document exists before the system goes live, and it changes whenever a real conversation shows it was wrong.
 
-All five are monitored for absence as well as errors. Automated alerts fire when a channel goes quiet for longer than it should, not only when something throws an exception.
+All of them are monitored for absence as well as errors. Automated alerts fire when a channel goes quiet for longer than it should, not only when something throws an exception.
 
 Each has a review queue that somebody actually owns. A queue nobody reads is a queue where mistakes accumulate.
 
