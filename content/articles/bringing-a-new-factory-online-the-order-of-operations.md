@@ -17,7 +17,7 @@ When the group commits to a new factory, the building work has a date and the co
 
 The failure mode is well known and expensive. The site opens, the systems are not ready, and it runs on spreadsheets and local workarounds "for a few weeks". Those weeks become months. The workarounds have to be unpicked and reconciled later, and by then the site has its own way of working and does not want to give it up. That is how a group ends up unable to close the month off one set of records.
 
-I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project from Dubai with my team of six and the local vendors I select and contract. The sequence below is the checklist I use each time.
+I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project from Dubai with the local vendors I select and contract. The sequence below is the checklist I use each time.
 
 ## Cabling and the equipment room, while the builders are still there
 

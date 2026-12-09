@@ -7,7 +7,7 @@ A manufacturing group that opens new sites. When the group commits to a new fact
 A new plant with no systems cannot trade. It cannot receive material, book production or raise an invoice. The failure mode is well known and expensive: the site opens, the systems are not ready, so it runs on spreadsheets and local workarounds "for a few weeks". Those workarounds then have to be unpicked and reconciled months later, by which point the site has its own way of working and does not want to give it up.
 
 ## My responsibility
-I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project, from Dubai, with my team of six and the local vendors I select and contract.
+I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project, from Dubai, with the local vendors I select and contract.
 
 ## Solution
 A defined order of operations, because the sequence is the method. Each layer depends on the one before it, and doing them out of order means doing them twice.

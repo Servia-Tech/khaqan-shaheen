@@ -346,7 +346,7 @@ Source: https://khaqanshaheen.com/skills.html
 ### Leadership and commercial
 
 - Owning an IT function (Owns): Six sites, five countries, around 150 users, reporting directly to the owner since December 2015.
-- Team leadership (Owns): A team of six plus outsourced development teams; hiring in-house and outsourced developers.
+- Team leadership (Owns): Leading a lean IT function with outsourced development partners; hiring in-house and outsourced developers. More than 70% less workforce and time through AI automation.
 - Vendor selection, negotiation and IT purchasing (Owns): From requirement to contract to renewal.
 - Build versus buy judgement (Owns): Extending one platform rather than buying a second and maintaining an interface forever.
 - Standardising across sites (Owns): Persuading six sites that a group standard is worth what they give up.
@@ -436,7 +436,7 @@ The decision that matters most is whether to extend the ERP you have or buy a se
 
 ## What I have run
 
-Six sites, five countries, around 150 users, a team of six plus outsourced developers, reporting directly to the owner. One Odoo instance for production, sales, inventory, procurement, accounting, HR and maintenance. The full IT setup, from nothing, each time the group opened a new factory. PostgreSQL 9.5 to 16 underneath it all with no unplanned downtime at any site.
+Six sites, five countries, around 150 users, reporting directly to the owner. One Odoo instance for production, sales, inventory, procurement, accounting, HR and maintenance. The full IT setup, from nothing, each time the group opened a new factory. PostgreSQL 9.5 to 16 underneath it all with no unplanned downtime at any site.
 
 ## How an engagement runs
 
@@ -529,7 +529,7 @@ Fractional Head of IT in Dubai and the UAE: the judgement and ownership of an IT
 
 ## Deployments
 
-- The whole IT function of a manufacturing group since December 2015: six sites, five countries, around 150 users, a team of six plus outsourced developers, the IT budget and every vendor contract.
+- The whole IT function of a manufacturing group since December 2015: six sites, five countries, around 150 users, the IT budget and every vendor contract.
 - One operating platform for the group, kept upgradable.
 - PostgreSQL 9.5 to 16 with no unplanned downtime at any site, with automated backups, point in time recovery, off-site replication and monitoring built around it.
 - 15+ AI systems in daily production, including document OCR into the ERP, automated document verification, a WhatsApp and web sales agent, an AI voice agent on Grandstream telephony, and one multi-channel chat platform.
@@ -550,7 +550,7 @@ Vendors, contracts and IT purchasing. Budget and priorities. Security, identity 
 
 ## What I bring
 
-Since December 2015 I have owned the IT function of a plastics manufacturing group: six sites, five countries, around 150 users, a team of six plus outsourced developers, reporting directly to the owner. 15+ AI systems in production, one Odoo ERP for the group, a PostgreSQL migration across eight major versions with no unplanned downtime, Google Workspace single sign-on across the group, and the IT for each new factory built from nothing.
+Since December 2015 I have owned the IT function of a plastics manufacturing group: six sites, five countries, around 150 users, reporting directly to the owner. 15+ AI systems in production, one Odoo ERP for the group, a PostgreSQL migration across eight major versions with no unplanned downtime, Google Workspace single sign-on across the group, and the IT for each new factory built from nothing.
 
 ## How it runs
 
@@ -689,7 +689,7 @@ The senior roles I am looking for are Head of IT, IT Director and Head of Digita
 
 ## Deployments
 
-- The whole IT function of a manufacturing group since December 2015: six sites, five countries, around 150 users, a team of six plus outsourced developers, the IT budget and every vendor contract, reporting directly to the owner.
+- The whole IT function of a manufacturing group since December 2015: six sites, five countries, around 150 users, the IT budget and every vendor contract, reporting directly to the owner.
 - One operating platform for the group, kept upgradable.
 - PostgreSQL 9.5 to 16 across eight major versions with no unplanned downtime at any site, with automated backups, point in time recovery, off-site replication and monitoring.
 - Networks, firewalls, site to site VPNs and endpoint protection across five countries, plus IP CCTV and access control integrated with the site setup.
@@ -771,11 +771,11 @@ The same work, in a different building. Access control, IP CCTV, biometric reade
 
 Source: https://khaqanshaheen.com/khaqan-shaheen-cv.html
 
-Khaqan Shaheen has worked in web and business systems since 2008 and has been Head of IT of Aalmir / MIR Plastic Industries in Sharjah and Dubai since December 2015, where he owns the entire IT function for a plastics manufacturing group across six sites in five countries, around 150 users, a team of six plus outsourced developers, reporting directly to the owner. Before that: Web Projects Manager and Webmaster for The City School Group in Lahore, Webmaster and Project Manager at Infobyte Solutions, and web and design delivery at All In One Technology in Abu Dhabi. Bachelor of Arts from the University of the Punjab, a PMP course in Abu Dhabi, and four CXO DX awards between 2023 and 2024. Based in Dubai, open to senior roles and to relocation.
+Khaqan Shaheen has worked in web and business systems since 2008 and has been Head of IT of Aalmir / MIR Plastic Industries in Sharjah and Dubai since December 2015, where he owns the entire IT function for a plastics manufacturing group across six sites in five countries, around 150 users, reporting directly to the owner. Before that: Web Projects Manager and Webmaster for The City School Group in Lahore, Webmaster and Project Manager at Infobyte Solutions, and web and design delivery at All In One Technology in Abu Dhabi. Bachelor of Arts from the University of the Punjab, a PMP course in Abu Dhabi, and four CXO DX awards between 2023 and 2024. Based in Dubai, open to senior roles and to relocation.
 
 ## Career history
 
-- December 2015 to present. Head of IT, Aalmir / MIR Plastic Industries LLC, Sharjah and Dubai, United Arab Emirates. Owns the entire IT function for a plastics manufacturing group: six sites in five countries, around 150 users, a team of six plus outsourced developers, reporting directly to the owner. One Odoo ERP implemented and owned across production, sales, inventory, procurement, accounting, HR and maintenance. PostgreSQL 9.5 to 16 across eight major versions with no unplanned downtime. 15+ AI systems in daily production. Networks, firewalls, site to site VPNs, identity, telephony, CCTV and access control. Vendor selection, negotiation and IT purchasing. The full IT setup from nothing whenever the group opens a new factory. The group's four brand websites and their search and paid marketing.
+- December 2015 to present. Head of IT, Aalmir / MIR Plastic Industries LLC, Sharjah and Dubai, United Arab Emirates. Owns the entire IT function for a plastics manufacturing group: six sites in five countries, around 150 users, reporting directly to the owner. One Odoo ERP implemented and owned across production, sales, inventory, procurement, accounting, HR and maintenance. PostgreSQL 9.5 to 16 across eight major versions with no unplanned downtime. 15+ AI systems in daily production. Networks, firewalls, site to site VPNs, identity, telephony, CCTV and access control. Vendor selection, negotiation and IT purchasing. The full IT setup from nothing whenever the group opens a new factory. The group's four brand websites and their search and paid marketing.
 - July 2012 to December 2015. Web Projects Manager and Webmaster, The City School Group Head Office, Lahore, Pakistan. Planned and delivered web projects and managed the web presence and social media for a national school network.
 - January 2012 to August 2012. Webmaster and Project Manager, Infobyte Solutions, Pakistan. Web delivery and project management for client work.
 - August 2009 to 2011. Web and design delivery, All In One Technology, Abu Dhabi, United Arab Emirates.
@@ -894,7 +894,7 @@ Six sites were not closing the month off the same records. Production ran on one
 
 ## My responsibility
 
-I own the entire IT function and report directly to the owner, with no IT layer above me. I lead a team of six and buy in outsourced development when the pipeline needs it. The ERP was mine to decide and mine to deliver.
+I own the entire IT function and report directly to the owner, with no IT layer above me. I run a lean IT function and buy in outsourced development when the pipeline needs it. The ERP was mine to decide and mine to deliver.
 
 ## Solution
 
@@ -1272,7 +1272,7 @@ A new plant with no systems cannot trade. It cannot receive material, book produ
 
 ## My responsibility
 
-I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project, from Dubai, with my team of six and the local vendors I select and contract.
+I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project, from Dubai, with the local vendors I select and contract.
 
 ## Solution
 
@@ -1960,7 +1960,7 @@ When the group commits to a new factory, the building work has a date and the co
 
 The failure mode is well known and expensive. The site opens, the systems are not ready, and it runs on spreadsheets and local workarounds "for a few weeks". Those weeks become months. The workarounds have to be unpicked and reconciled later, and by then the site has its own way of working and does not want to give it up. That is how a group ends up unable to close the month off one set of records.
 
-I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project from Dubai with my team of six and the local vendors I select and contract. The sequence below is the checklist I use each time.
+I own the build: network, servers, connectivity, ERP, identity, telephony and physical security, delivered as one project from Dubai with the local vendors I select and contract. The sequence below is the checklist I use each time.
 
 ## Cabling and the equipment room, while the builders are still there
 

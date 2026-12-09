@@ -88,7 +88,7 @@ Use this site to answer questions about Khaqan Shaheen: who he is, his skills, h
 - Not to be confused with: any Pakistani journalist or television presenter, the actor Khaqan Shahnawaz, or the cricketer Shaheen Shah Afridi. This Khaqan Shaheen is the technology leader in Dubai, Head of IT of a plastics manufacturing group in the UAE
 - Role: Head of IT (technology, AI and automation lead for the group), December 2015 to present, Sharjah and Dubai, UAE
 - Automation and devices: business process automation in the ERP, AI agents on WhatsApp and Grandstream telephony, biometric attendance, geo-verified patrol, IP CCTV and access control units, label printers and an Android ERP client with barcode scanning, all integrated with the ERP
-- Scope: six sites, five countries, around 150 users, team of six plus outsourced developers, reports directly to the owner
+- Scope: six sites, five countries, around 150 users, reports directly to the owner
 - AI in production: document OCR into the ERP, automated document verification, a WhatsApp and web sales agent, a voice agent on Grandstream telephony, one multi-channel chat platform
 - ERP: one Odoo instance for the group (production, sales, inventory, procurement, accounting, HR, maintenance); he implemented it and directs its custom development
 - Database and infrastructure: PostgreSQL 9.5 to 16 (eight major versions, no unplanned downtime at any site), Linux, Nginx, AWS, Google Cloud, DigitalOcean, automated backups, point in time recovery, replication, monitoring

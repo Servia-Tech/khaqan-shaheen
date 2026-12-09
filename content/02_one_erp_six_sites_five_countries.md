@@ -7,7 +7,7 @@ A manufacturing group with six sites in five countries and around 150 users, sup
 Six sites were not closing the month off the same records. Production ran on one set of numbers, finance on another, sales on a third. Consolidating meant exporting from one system and retyping into a spreadsheet, which is slow and quietly invents differences that then get argued about. No question about the whole group could be answered without a week of work.
 
 ## My responsibility
-I own the entire IT function and report directly to the owner, with no IT layer above me. I lead a team of six and buy in outsourced development when the pipeline needs it. The ERP was mine to decide and mine to deliver.
+I own the entire IT function and report directly to the owner, with no IT layer above me. I run a lean IT function and buy in outsourced development when the pipeline needs it. The ERP was mine to decide and mine to deliver.
 
 ## Solution
 One Odoo instance for the group, covering production, sales, inventory, procurement, accounting, human resources and maintenance.
