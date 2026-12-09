@@ -1,7 +1,7 @@
 # 15+ AI systems in daily production at a UAE plastics manufacturer
 
 ## Situation
-A plastics manufacturing group in the UAE with six sites in five countries, four brands and four websites, around 150 users, and one Odoo ERP that every site works from. I am Head of IT, reporting directly to the owner. AI was not a project the business asked for. It came out of watching where people's hours went.
+A plastics manufacturing group in the UAE with six sites in five countries, four brands and four websites, around 150 users, and one Odoo ERP that every site works from. I am Director of IT & AI, reporting directly to the owner. AI was not a project the business asked for. It came out of watching where people's hours went.
 
 ## Business problem
 Finance typed every supplier bill and expense claim into the ERP by hand. Certificates and supporting documents were checked by whoever had time. Enquiries on WhatsApp landed on personal phones with no record that they had existed. Out-of-hours callers reached a ring tone and called the next supplier. None of it justified a new hire, and all of it together was a lot of hours a month that nobody owned.
