@@ -1093,7 +1093,7 @@ LANDING = [
     {
         "slug": "khaqan-shaheen-cv",
         "kind": "profile",
-        "title": "Khaqan Shaheen CV and resume: Head of IT in Dubai, technology and AI leadership since 2008",
+        "title": "Khaqan Shaheen CV and resume: Director of IT & AI in Dubai, technology and AI leadership since 2008",
         "h1": "Khaqan Shaheen: CV and career history",
         "description": "The CV of Khaqan Shaheen, Head of IT in Dubai: career history since 2008, education and courses, four CXO DX awards, what he owns today across six sites in five countries, and the senior roles he is open to.",
         "deployments_heading": "Career history",
