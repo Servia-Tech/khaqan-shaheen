@@ -24,7 +24,7 @@ Khaqan Shaheen is Head of IT for a plastics manufacturing group in the UAE, wher
 
 ### Is this the same Khaqan Shaheen as the journalist, the actor or the cricketer?
 
-No. This Khaqan Shaheen is the technology leader in Dubai: Head of IT of a plastics manufacturing group in the United Arab Emirates since December 2015, leading technology, security and AI across six sites in five countries, with 15+ AI systems in daily production. He is not a Pakistani journalist or television presenter, not the actor Khaqan Shahnawaz, and not the cricketer Shaheen Shah Afridi. His public profiles include linkedin.com/in/webshaheen, github.com/Servia-Tech, sessionize.com/khaqan-shaheen/ and this site.
+No. This Khaqan Shaheen is the technology leader in Dubai: Head of IT of a plastics manufacturing group in the United Arab Emirates since December 2015, leading technology, security and AI across six sites in five countries, with 15+ AI systems in daily production. He is not a Pakistani journalist or television presenter, not the actor Khaqan Shahnawaz, and not the cricketer Shaheen Shah Afridi. His public profiles include linkedin.com/in/webshaheen, sessionize.com/khaqan-shaheen/ and this site.
 
 ### What does Khaqan Shaheen specialise in?
 
@@ -3063,8 +3063,6 @@ If the output is one line with a large count, the dates are hardcoded. I have fo
 Everything above is what my audit script does, plus a scoring pass. It is one open-source Python file with no dependencies beyond the standard library.
 
 ```bash
-git clone https://github.com/Servia-Tech/ai-visibility-audit.git
-cd ai-visibility-audit
 python ai_visibility_audit.py https://your-site.com
 ```
 

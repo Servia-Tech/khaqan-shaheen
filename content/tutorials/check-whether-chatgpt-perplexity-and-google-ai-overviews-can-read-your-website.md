@@ -134,8 +134,6 @@ If the output is one line with a large count, the dates are hardcoded. I have fo
 Everything above is what my audit script does, plus a scoring pass. It is one open-source Python file with no dependencies beyond the standard library.
 
 ```bash
-git clone https://github.com/Servia-Tech/ai-visibility-audit.git
-cd ai-visibility-audit
 python ai_visibility_audit.py https://your-site.com
 ```
 
