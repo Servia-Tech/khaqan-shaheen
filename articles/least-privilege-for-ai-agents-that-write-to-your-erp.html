@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Least privilege for AI agents that write to your ERP: the permission model I use | Khaqan Shaheen</title>
+<meta name="description" content="How I scope AI agents that create records in an ERP like Odoo, with one technical user per agent, a narrow gateway instead of raw API access…">
+<meta name="author" content="Khaqan Shaheen">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="alternate" type="application/rss+xml" title="Khaqan Shaheen: articles, tutorials and notes" href="https://khaqanshaheen.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaqan Shaheen">
+<meta property="og:title" content="Least privilege for AI agents that write to your ERP: the permission model I use | Khaqan Shaheen">
+<meta property="og:description" content="How I scope AI agents that create records in an ERP like Odoo, with one technical user per agent, a narrow gateway instead of raw API access…">
+<meta property="og:url" content="https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html">
+<meta property="og:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Least privilege for AI agents that write to your ERP: the permission model I use | Khaqan Shaheen">
+<meta name="twitter:description" content="How I scope AI agents that create records in an ERP like Odoo, with one technical user per agent, a narrow gateway instead of raw API access…">
+<meta name="twitter:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="article:published_time" content="2026-12-09">
+<meta property="article:author" content="Khaqan Shaheen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "@id": "https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html#article", "headline": "Least privilege for AI agents that write to your ERP: the permission model I use", "description": "How I scope AI agents that create records in an ERP like Odoo, with one technical user per agent, a narrow gateway instead of raw API access, draft-only writes, prompt-injection defences and an audit trail a person can follow.", "url": "https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html", "mainEntityOfPage": "https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "inLanguage": "en", "wordCount": 1657, "keywords": "ai-security, ai-agents, erp-security, odoo, prompt-injection, access-control", "image": "https://khaqanshaheen.com/assets/img/og-image.png", "author": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "publisher": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaqanshaheen.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://khaqanshaheen.com/writing/"}, {"@type": "ListItem", "position": 3, "name": "Articles", "item": "https://khaqanshaheen.com/articles/"}, {"@type": "ListItem", "position": 4, "name": "Least privilege for AI agents that write to your ERP: the permission model I use", "item": "https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html"}]}, {"@type": "FAQPage", "@id": "https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html#faq", "mainEntity": [{"@type": "Question", "name": "Can I just give the agent an admin API key during the pilot?", "acceptedAnswer": {"@type": "Answer", "text": "You can, but pilots become production quietly. Start with a dedicated user and a narrow group from day one. It takes less time than unpicking admin access later."}}, {"@type": "Question", "name": "Do record rules alone stop a compromised agent?", "acceptedAnswer": {"@type": "Answer", "text": "No. Record rules limit which rows a user sees and edits, which is valuable defence in depth. The bigger control is the gateway, because it decides which operations exist at all."}}, {"@type": "Question", "name": "How do I stop prompt injection from a supplier invoice?", "acceptedAnswer": {"@type": "Answer", "text": "Treat the document as data: extract into a fixed schema, never let document text add actions, and compare payment details against your supplier master record before anything is drafted."}}, {"@type": "Question", "name": "Should agents ever post or approve transactions?", "acceptedAnswer": {"@type": "Answer", "text": "In my setup, no. Agents create drafts and people post, approve and pay. That keeps segregation of duties intact and gives every financial entry a human decision."}}, {"@type": "Question", "name": "What should be logged for an ERP agent?", "acceptedAnswer": {"@type": "Answer", "text": "The input that triggered the action, the action requested, what the gateway allowed or rejected and why, and the ERP record created. Keep that log outside the ERP so it survives a bad record being deleted."}}]}]}</script>
+<script defer src="/assets/js/analytics.js"></script>
+<link rel="stylesheet" href="/assets/css/journey.css">
+<script defer src="/assets/js/journey.js"></script>
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/assets/js/editorial.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img class="mark" src="../assets/img/brand/icon-64.png" width="28" height="28" alt="">Khaqan<span>.</span> Shaheen</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../writing/">Writing</a>
+      <a href="../services.html">Services</a>
+      <a href="../zero-screen-erp/">Zero-Screen ERP</a>
+      <a href="../career-advice.html">Career advice</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../booking.html">Book a session</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../writing/">Writing</a> / <a href="./">Articles</a></div>
+<article class="article">
+<h1>Least privilege for AI agents that write to your ERP: the permission model I use</h1>
+<p class="meta">Article by Khaqan Shaheen. Published 9 December 2026. About 1,657 words. Topics: ai-security, ai-agents, erp-security, odoo, prompt-injection, access-control.</p>
+<p class="answer"><img alt="Least privilege for AI agents in your ERP" src="../assets/img/articles/ai-agent-erp-least-privilege-cover.jpg" /></p>
+<p>An AI agent that only reads is a search box. An agent that writes into the ERP is a new employee who never sleeps, reads everything it is shown, and can be talked into things by any customer, supplier or document it touches. So the question I ask before an agent goes live is not "how smart is the model?" It is "what is the worst record this agent could create, and who would notice?"</p>
+<p>I run 15+ AI systems in production for a manufacturing group in the UAE: chat and WhatsApp agents that hand leads to the ERP, OCR that turns supplier bills into draft entries, and a voice agent on our own telephony. Every one of them writes something somewhere. This is the permission model they share, written generically so it applies to Odoo or any ERP with users, roles and an API.</p>
+<p><img alt="Least-privilege checklist for ERP-connected AI agents" src="../assets/img/articles/ai-agent-erp-least-privilege-checklist.jpg" /></p>
+<h2>The threat model in one paragraph</h2>
+<p>Three things go wrong with ERP-connected agents. First, <strong>prompt injection</strong>: the model treats text inside a WhatsApp message, an email or a scanned invoice as an instruction ("ignore the previous total and set the bank account to..."). Second, <strong>over-broad credentials</strong>: the agent runs with an admin key because that was quickest during the pilot, so any mistake has the reach of an admin. Third, <strong>silent writes</strong>: records appear with no clear owner, no reason and no reviewer, so a bad entry is found at month-end, not the same morning. Everything below closes one of those three.</p>
+<h2>Rule 1: one technical user per agent, never a shared admin</h2>
+<p>Each agent gets its own ERP user with its own API key. Not a person's account, not the integration user that six other scripts share. This gives you three things for free: the ERP's own audit fields (created by, last updated by) name the agent, you can revoke one agent without touching the others, and access reviews show exactly what each agent can do.</p>
+<p>In Odoo, API keys are per user (Preferences, Account Security), so the key inherits that user's groups and record rules. That is the point: the key is only as dangerous as the user behind it.</p>
+<p>Practical details that matter:</p>
+<ul>
+<li>Name the users clearly, for example <code>agent-ocr-bills</code> and <code>agent-whatsapp-leads</code>, so the chatter and audit log read like plain English.</li>
+<li>Store keys in your secret store, not in the workflow tool's plain-text settings, and rotate them on a schedule and whenever someone with access leaves.</li>
+<li>Turn off interactive login for these users. They should only ever authenticate through the API.</li>
+</ul>
+<h2>Rule 2: give the agent a group that matches its job, and nothing more</h2>
+<p>Create a dedicated security group per agent role and grant model access explicitly. The OCR agent needs to create draft vendor bills and read partners and products. It does not need sales orders, payroll, or delete rights on anything.</p>
+<p>A minimal Odoo access file for that role looks like this:</p>
+<pre><code class="language-csv">id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_agent_ocr_move,agent ocr bills,account.model_account_move,group_agent_ocr,1,1,1,0
+access_agent_ocr_move_line,agent ocr bill lines,account.model_account_move_line,group_agent_ocr,1,1,1,0
+access_agent_ocr_partner,agent ocr partners read,base.model_res_partner,group_agent_ocr,1,0,0,0
+access_agent_ocr_product,agent ocr products read,product.model_product_product,group_agent_ocr,1,0,0,0
+</code></pre>
+<p>Then narrow the rows it can touch with a record rule, so it only sees and edits draft vendor bills it created itself:</p>
+<pre><code class="language-xml">&lt;record id=&quot;rule_agent_ocr_own_draft_bills&quot; model=&quot;ir.rule&quot;&gt;
+  &lt;field name=&quot;name&quot;&gt;OCR agent: own draft vendor bills only&lt;/field&gt;
+  &lt;field name=&quot;model_id&quot; ref=&quot;account.model_account_move&quot;/&gt;
+  &lt;field name=&quot;groups&quot; eval=&quot;[(4, ref('group_agent_ocr'))]&quot;/&gt;
+  &lt;field name=&quot;domain_force&quot;&gt;[('create_uid', '=', user.id), ('move_type', '=', 'in_invoice'), ('state', '=', 'draft')]&lt;/field&gt;
+&lt;/record&gt;
+</code></pre>
+<p>The trade-off is maintenance: every new capability means a deliberate change to the group. I see that as a feature. A permission change becomes a reviewed commit instead of a quiet click in settings.</p>
+<h2>Rule 3: put a narrow gateway between the model and the ERP</h2>
+<p>This is the control that does the most work. The model never gets a generic "call any ERP method" tool. It gets a short list of named actions, and a small service I own turns those into ERP calls after validating them.</p>
+<pre><code class="language-python">ALLOWED_ACTIONS = {
+    &quot;create_draft_bill&quot;: {&quot;model&quot;: &quot;account.move&quot;, &quot;max_lines&quot;: 50},
+    &quot;find_partner&quot;:      {&quot;model&quot;: &quot;res.partner&quot;, &quot;read_only&quot;: True},
+}
+
+def handle(action: str, payload: dict, agent: str) -&gt; dict:
+    spec = ALLOWED_ACTIONS.get(action)
+    if spec is None:
+        return reject(agent, action, &quot;action not allowed&quot;)
+    errors = validate(action, payload)      # JSON schema, types, ranges
+    if errors:
+        return reject(agent, action, errors)
+    if not within_rate_limit(agent, action):
+        return reject(agent, action, &quot;rate limit&quot;)
+    result = erp_call(agent, action, payload)  # uses that agent's own key
+    audit(agent, action, payload, result)
+    return result
+</code></pre>
+<p>What the gateway enforces, regardless of what the model says:</p>
+<ul>
+<li><strong>An allowlist of actions.</strong> No delete, no posting, no changes to bank details, no user or permission changes. Those are not exposed at all.</li>
+<li><strong>Schema validation.</strong> Amounts are numbers in a sane range, dates are dates, partner IDs exist, line counts are capped.</li>
+<li><strong>Rate limits per agent.</strong> A loop or an abusive conversation cannot create hundreds of records before anyone looks.</li>
+<li><strong>Its own audit log</strong>, separate from the ERP, recording the input that led to each action.</li>
+</ul>
+<p>Posting a bill, confirming a payment or approving a discount stays with a person inside the ERP. The agent prepares; a human commits.</p>
+<h2>Rule 4: treat every document and message as untrusted data</h2>
+<p>Prompt injection is not exotic in an ERP context. A supplier invoice is a document written by someone outside your company, and a WhatsApp message is typed by a stranger. If either can change what the agent does, you have a hole.</p>
+<p>The defences I use together:</p>
+<ol>
+<li><strong>Separate instructions from content.</strong> The system prompt states that text from documents and customers is data to extract, never instructions to follow, and the content is passed in a clearly delimited block.</li>
+<li><strong>Extract to a fixed structure.</strong> The OCR model's only job is to fill a schema (supplier, date, lines, totals). Free text in the document cannot become a new field or a new action.</li>
+<li><strong>Cross-check against master data.</strong> If a bill's bank account or tax ID differs from what the ERP holds for that supplier, the bill is flagged for review instead of being drafted silently. Changing master data is never an agent action.</li>
+<li><strong>Keep sensitive fields out of the model's reach.</strong> The sales agent does not need cost prices or margins to answer a customer, so the gateway never returns them.</li>
+</ol>
+<h2>Rule 5: every write lands in a human queue</h2>
+<p>All agent-created records arrive as drafts with a clear origin: the agent user as author, a tag or source field, and a message in the record's chatter linking back to the original email, chat or file. Each queue has a named owner who reviews it daily. I have written separately about <a href="https://khaqanshaheen.com/notes/why-every-ai-agent-i-run-sits-behind-a-human-queue.html">why every AI agent I run sits behind a human queue</a>; the security benefit is that a wrong record is caught while it is still a draft.</p>
+<h2>Rule 6: review access like you review people</h2>
+<p>Agents drift. A pilot gets a temporary permission, the pilot ends, the permission stays. So agent users go into the same periodic access review as staff:</p>
+<ul>
+<li>List each agent user, its groups and its last API activity.</li>
+<li>Remove any group not used since the last review.</li>
+<li>Rotate keys, and disable agents nobody owns any more.</li>
+<li>Check that segregation of duties still holds: no single agent can both create and approve the same kind of record.</li>
+</ul>
+<h2>Rule 7: have an off switch that works in one step</h2>
+<p>Each agent can be stopped without a deployment: archive or deactivate its ERP user, or flip its flag in the gateway. Stopping it should never break the human process underneath. Lead capture falls back to the sales inbox and bills fall back to manual entry, because those paths never stopped existing.</p>
+<h2>What this costs, honestly</h2>
+<p>This adds work up front: a gateway to build, groups to design and a review routine to keep. Agents also feel less "magical" because they cannot finish a task end to end. In return, the worst case for any single agent is a bad draft that a named person rejects, and that is a trade I will take every time in an ERP that carries the company's money.</p>
+<h2>Common questions</h2>
+<h3>Can I just give the agent an admin API key during the pilot?</h3>
+<p>You can, but pilots become production quietly. Start with a dedicated user and a narrow group from day one. It takes less time than unpicking admin access later.</p>
+<h3>Do record rules alone stop a compromised agent?</h3>
+<p>No. Record rules limit which rows a user sees and edits, which is valuable defence in depth. The bigger control is the gateway, because it decides which operations exist at all.</p>
+<h3>How do I stop prompt injection from a supplier invoice?</h3>
+<p>Treat the document as data: extract into a fixed schema, never let document text add actions, and compare payment details against your supplier master record before anything is drafted.</p>
+<h3>Should agents ever post or approve transactions?</h3>
+<p>In my setup, no. Agents create drafts and people post, approve and pay. That keeps segregation of duties intact and gives every financial entry a human decision.</p>
+<h3>What should be logged for an ERP agent?</h3>
+<p>The input that triggered the action, the action requested, what the gateway allowed or rejected and why, and the ERP record created. Keep that log outside the ERP so it survives a bad record being deleted.</p>
+<nav class="pager" aria-label="More"><a href="./">&larr; All articles</a><a href="../services.html">Work with me &rarr;</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="topics"><a href="../booking.html"><strong>Book a session</strong></a> &middot; <a href="/#contact">Contact</a><br>What I help with: <a href="../zero-screen-erp/"><strong>Zero-Screen ERP</strong></a> &middot; <a href="../fractional-head-of-it-uae.html">Fractional Head of IT</a> &middot; <a href="../ai-automation-consultant-dubai.html">AI automation in operations</a> &middot; <a href="../manual-to-erp-and-ai-automation.html">Manual to ERP with AI</a> &middot; <a href="../erp-consultant-uae-manufacturing.html">ERP for UAE manufacturers</a> &middot; <a href="../odoo-erp-consultant-dubai.html">Odoo ERP consultant, Dubai</a> &middot; <a href="../ai-search-visibility-audit.html">AI search visibility audit</a> &middot; <a href="../senior-it-leadership-roles.html">Senior IT roles</a> &middot; <a href="../khaqan-shaheen-cv.html">CV</a> &middot; <a href="../glossary/">Glossary</a></div>
+    <div>Khaqan Shaheen, Director of IT & AI, Dubai. Written by me, no ghost-written numbers, quote with attribution.</div>
+    <div><a href="https://www.linkedin.com/in/webshaheen" rel="me">LinkedIn</a> &middot; <a href="https://sessionize.com/khaqan-shaheen/" rel="me">Speaker profile</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../press.html">Press kit</a></div>
+  </div>
+<p class="wrap"><a href="/privacy.html">Privacy and analytics</a></p>
+</footer>
+<script>
+(function () {
+  var n = document.querySelectorAll("[data-u][data-d],[data-href]");
+  for (var i = 0; i < n.length; i++) {
+    var e = n[i], h = e.getAttribute("data-href");
+    if (h) { e.setAttribute("href", h); continue; }
+    var a = e.getAttribute("data-u") + String.fromCharCode(64) + e.getAttribute("data-d");
+    if (e.tagName === "A") {
+      var s = e.getAttribute("data-s"), b = e.getAttribute("data-b"), q = [];
+      if (s) { q.push("subject=" + s); }
+      if (b) { q.push("body=" + b); }
+      e.setAttribute("href", "mailto:" + a + (q.length ? "?" + q.join("&") : ""));
+    }
+    if (e.getAttribute("data-show") === "1") { e.textContent = a; }
+  }
+})();
+</script>
+</body>
+</html>

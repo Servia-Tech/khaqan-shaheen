@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://khaqanshaheen.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Least privilege for AI agents that write to your ERP: the permission model I use</title>
+    <link>https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html</link>
+    <guid>https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html</guid>
+    <pubDate>Wed, 09 Dec 2026 06:00:00 +0400</pubDate>
+    <description>How I scope AI agents that create records in an ERP like Odoo, with one technical user per agent, a narrow gateway instead of raw API access, draft-only writes, prompt-injection defences and an audit trail a person can follow.</description>
+    <category>Article</category>
+  </item>
+  <item>
     <title>An AI voice agent on your own phone system: latency, handover and fallback</title>
     <link>https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html</link>
     <guid>https://khaqanshaheen.com/tutorials/ai-voice-agent-on-your-own-phone-system-latency-handover-and-fallback.html</guid>
