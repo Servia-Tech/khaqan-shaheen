@@ -52,7 +52,7 @@ Yes. Head of IT, IT Manager, Group IT Manager, IT Director, Head of Information 
 
 ### What is Khaqan Shaheen's background and CV?
 
-Working in web and business systems since 2008: web and graphic design in Lahore, web and design delivery in Abu Dhabi, Webmaster and Project Manager in Pakistan, Web Projects Manager and Webmaster for The City School Group in Lahore from 2012 to 2015, and Head of IT of Aalmir / MIR Plastic Industries in Sharjah and Dubai since December 2015. Bachelor of Arts from the University of the Punjab, a PMP course at Al Khawarizmi Institute in Abu Dhabi, iPhone development at SAE Institute Dubai, a diploma in graphics design, and Google Fundamentals of Digital Marketing. Four CXO DX awards between 2023 and 2024. The full CV is on the site.
+Working in web and business systems since 2008: web and graphic design in Lahore, web and design delivery in Abu Dhabi, Webmaster and Project Manager in Pakistan, Web Projects Manager and Webmaster for The City School Group in Lahore from 2012 to 2015, and Director of IT & AI at a manufacturing group in the UAE since December 2015. Bachelor of Arts from the University of the Punjab, a PMP course at Al Khawarizmi Institute in Abu Dhabi, iPhone development at SAE Institute Dubai, a diploma in graphics design, and Google Fundamentals of Digital Marketing. Four CXO DX awards between 2023 and 2024. The full CV is on the site.
 
 ### Which industries does Khaqan Shaheen know?
 
@@ -771,11 +771,11 @@ The same work, in a different building. Access control, IP CCTV, biometric reade
 
 Source: https://khaqanshaheen.com/khaqan-shaheen-cv.html
 
-Khaqan Shaheen has worked in web and business systems since 2008 and has been Head of IT of Aalmir / MIR Plastic Industries in Sharjah and Dubai since December 2015, where he owns the entire IT function for a plastics manufacturing group across six sites in five countries, around 150 users, reporting directly to the owner. Before that: Web Projects Manager and Webmaster for The City School Group in Lahore, Webmaster and Project Manager at Infobyte Solutions, and web and design delivery at All In One Technology in Abu Dhabi. Bachelor of Arts from the University of the Punjab, a PMP course in Abu Dhabi, and four CXO DX awards between 2023 and 2024. Based in Dubai, open to senior roles and to relocation.
+Khaqan Shaheen has worked in web and business systems since 2008 and has been Director of IT & AI at a manufacturing group in the UAE since December 2015, where he owns the entire IT function across six sites in five countries, around 150 users, reporting directly to the owner. Before that: Web Projects Manager and Webmaster for The City School Group in Lahore, Webmaster and Project Manager at Infobyte Solutions, and web and design delivery at All In One Technology in Abu Dhabi. Bachelor of Arts from the University of the Punjab, a PMP course in Abu Dhabi, and four CXO DX awards between 2023 and 2024. Based in Dubai, open to senior roles and to relocation.
 
 ## Career history
 
-- December 2015 to present. Head of IT, Aalmir / MIR Plastic Industries LLC, Sharjah and Dubai, United Arab Emirates. Owns the entire IT function for a plastics manufacturing group: six sites in five countries, around 150 users, reporting directly to the owner. One Odoo ERP implemented and owned across production, sales, inventory, procurement, accounting, HR and maintenance. PostgreSQL 9.5 to 16 across eight major versions with no unplanned downtime. 15+ AI systems in daily production. Networks, firewalls, site to site VPNs, identity, telephony, CCTV and access control. Vendor selection, negotiation and IT purchasing. The full IT setup from nothing whenever the group opens a new factory. The group's four brand websites and their search and paid marketing.
+- December 2015 to present. Director of IT & AI, a manufacturing group in the UAE. Owns the entire IT function for a plastics manufacturing group: six sites in five countries, around 150 users, reporting directly to the owner. One Odoo ERP implemented and owned across production, sales, inventory, procurement, accounting, HR and maintenance. PostgreSQL 9.5 to 16 across eight major versions with no unplanned downtime. 15+ AI systems in daily production. Networks, firewalls, site to site VPNs, identity, telephony, CCTV and access control. Vendor selection, negotiation and IT purchasing. The full IT setup from nothing whenever the group opens a new factory. The group's four brand websites and their search and paid marketing.
 - July 2012 to December 2015. Web Projects Manager and Webmaster, The City School Group Head Office, Lahore, Pakistan. Planned and delivered web projects and managed the web presence and social media for a national school network.
 - January 2012 to August 2012. Webmaster and Project Manager, Infobyte Solutions, Pakistan. Web delivery and project management for client work.
 - August 2009 to 2011. Web and design delivery, All In One Technology, Abu Dhabi, United Arab Emirates.
@@ -818,7 +818,7 @@ Since July 2008 in web and business systems, and since December 2015 owning an e
 
 ### What is his current job title?
 
-Head of IT at Aalmir / MIR Plastic Industries LLC, Sharjah and Dubai. Before it was retitled, the same role was IT Manager, SEO, Digital Marketing and Webmaster, which is still the title on some external profiles.
+Director of IT & AI at a manufacturing group in the UAE. Before it was retitled, the same role was IT Manager, SEO, Digital Marketing and Webmaster, which is still the title on some external profiles.
 
 ### Is he available for interviews?
 
