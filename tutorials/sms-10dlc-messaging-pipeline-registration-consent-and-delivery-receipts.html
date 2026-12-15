@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An SMS pipeline on 10DLC: registration, consent and delivery receipts | Khaqan Shaheen</title>
+<meta name="description" content="How I build a business SMS pipeline on US 10DLC numbers: brand and campaign registration, consent and opt-out handling, a queue with throughput limits…">
+<meta name="author" content="Khaqan Shaheen">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="alternate" type="application/rss+xml" title="Khaqan Shaheen: articles, tutorials and notes" href="https://khaqanshaheen.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaqan Shaheen">
+<meta property="og:title" content="An SMS pipeline on 10DLC: registration, consent and delivery receipts | Khaqan Shaheen">
+<meta property="og:description" content="How I build a business SMS pipeline on US 10DLC numbers: brand and campaign registration, consent and opt-out handling, a queue with throughput limits…">
+<meta property="og:url" content="https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html">
+<meta property="og:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="An SMS pipeline on 10DLC: registration, consent and delivery receipts | Khaqan Shaheen">
+<meta name="twitter:description" content="How I build a business SMS pipeline on US 10DLC numbers: brand and campaign registration, consent and opt-out handling, a queue with throughput limits…">
+<meta name="twitter:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:author" content="Khaqan Shaheen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html#article", "headline": "An SMS pipeline on 10DLC: registration, consent and delivery receipts", "description": "How I build a business SMS pipeline on US 10DLC numbers: brand and campaign registration, consent and opt-out handling, a queue with throughput limits, and delivery receipts that tell you what actually reached the phone.", "url": "https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html", "mainEntityOfPage": "https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "inLanguage": "en", "wordCount": 1176, "keywords": "sms, 10dlc, messaging, python, automation", "image": "https://khaqanshaheen.com/assets/img/og-image.png", "author": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "publisher": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaqanshaheen.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://khaqanshaheen.com/writing/"}, {"@type": "ListItem", "position": 3, "name": "Tutorials", "item": "https://khaqanshaheen.com/tutorials/"}, {"@type": "ListItem", "position": 4, "name": "An SMS pipeline on 10DLC: registration, consent and delivery receipts", "item": "https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html"}]}, {"@type": "FAQPage", "@id": "https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html#faq", "mainEntity": [{"@type": "Question", "name": "Do I need 10DLC registration for a small volume of messages?", "acceptedAnswer": {"@type": "Answer", "text": "If you send application-to-person messages from a standard US ten-digit number, yes. Unregistered traffic is increasingly filtered or blocked regardless of volume, so register even for a small pilot."}}, {"@type": "Question", "name": "Can one campaign cover both reminders and promotions?", "acceptedAnswer": {"@type": "Answer", "text": "There are mixed-use campaign types, but I keep transactional and marketing traffic in separate campaigns with separate consent scopes. It keeps filtering problems in one stream from hurting the messages customers are waiting for."}}, {"@type": "Question", "name": "Why use a database queue instead of a message broker?", "acceptedAnswer": {"@type": "Answer", "text": "For a few thousand messages a day, a PostgreSQL table with SKIP LOCKED is enough, easy to inspect and already backed up. A dedicated broker earns its place when volume or the number of consumers grows well beyond that."}}, {"@type": "Question", "name": "What should happen when the provider is down?", "acceptedAnswer": {"@type": "Answer", "text": "Nothing visible to the customer. Jobs stay queued, the sender retries with a delay, and the ERP or store carries on. Alert a person only if the oldest queued job gets older than the promise you made to customers."}}]}]}</script>
+<script defer src="/assets/js/analytics.js"></script>
+<link rel="stylesheet" href="/assets/css/journey.css">
+<script defer src="/assets/js/journey.js"></script>
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/assets/js/editorial.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img class="mark" src="../assets/img/brand/icon-64.png" width="28" height="28" alt="">Khaqan<span>.</span> Shaheen</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../writing/">Writing</a>
+      <a href="../services.html">Services</a>
+      <a href="../zero-screen-erp/">Zero-Screen ERP</a>
+      <a href="../career-advice.html">Career advice</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../booking.html">Book a session</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../writing/">Writing</a> / <a href="./">Tutorials</a></div>
+<article class="article">
+<h1>An SMS pipeline on 10DLC: registration, consent and delivery receipts</h1>
+<p class="meta">Tutorial by Khaqan Shaheen. Published 15 December 2026. About 1,176 words. Topics: sms, 10dlc, messaging, python, automation.</p>
+<p class="answer">A business SMS pipeline is a queue between your systems and a messaging provider. Your ERP, store or booking system drops a message request into the queue; a sender checks consent, applies throughput limits and hands the message to the provider; the provider's webhooks report back what was delivered, what failed and who replied STOP. On US 10DLC numbers, most of the work is not code. It is registration, consent records and handling the receipts honestly.</p>
+<p>I have built these pipelines for order updates, appointment reminders and lead follow-up, next to the WhatsApp, chat and voice agents that make up the 15+ AI systems I run. The code below is generic Python, not production code, and the steps apply to any provider that offers 10DLC numbers and delivery webhooks.</p>
+<h2>Step 1: understand what 10DLC asks of you</h2>
+<p>10DLC means a normal ten-digit US number used for application-to-person messages. Carriers accept that traffic only from registered senders. Before the first message goes out, you register a brand (the legal business behind the messages) and at least one campaign (the use case: account notifications, customer care, marketing and so on), with sample messages and a description of how people opt in.</p>
+<p>Three lessons from doing this more than once:</p>
+<ul>
+<li>Register the use case you actually have. A campaign described as "notifications" that then sends promotions is the fastest way to get filtered.</li>
+<li>Write the sample messages exactly as the system will send them, including the business name and the opt-out line.</li>
+<li>Plan for the review time. Registration is not instant, so start it while you build, not after.</li>
+</ul>
+<h2>Step 2: make consent a record, not an assumption</h2>
+<p>Every number you text needs a consent record: when it was given, where (web form, checkout, in-store, a reply keyword), and what the person agreed to receive. Transactional messages and marketing messages are different permissions. Store them separately.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from datetime import datetime
+
+@dataclass
+class Consent:
+    phone_e164: str          # always normalise to +1XXXXXXXXXX before storing
+    scope: str               # &quot;transactional&quot; or &quot;marketing&quot;
+    source: str              # &quot;checkout&quot;, &quot;web_form&quot;, &quot;keyword&quot;
+    granted_at: datetime
+    revoked_at: datetime | None = None
+
+def may_send(consents: list[Consent], phone: str, scope: str) -&gt; bool:
+    for c in consents:
+        if c.phone_e164 == phone and c.scope == scope and c.revoked_at is None:
+            return True
+    return False
+</code></pre>
+<p>Normalising numbers to E.164 at the point of entry matters more than it looks. The same customer typed three ways is three consent rows, and an opt-out on one of them does not stop the other two.</p>
+<h2>Step 3: put a queue between your systems and the provider</h2>
+<p>Never let the ERP or the store call the SMS provider directly. If the provider is slow or down, an order confirmation should not fail with it, and a bulk job must not flood the account. A small table in PostgreSQL works as the queue: each request is a row with a status, an idempotency key and a send-after time.</p>
+<pre><code class="language-python">import time
+
+RATE_PER_SECOND = 1.0   # set from the throughput your campaign was actually granted
+
+def send_loop(db, provider):
+    while True:
+        job = db.claim_next(status=&quot;queued&quot;)       # SELECT ... FOR UPDATE SKIP LOCKED
+        if job is None:
+            time.sleep(1)
+            continue
+        if not may_send(db.consents(job.phone), job.phone, job.scope):
+            db.mark(job.id, &quot;blocked_no_consent&quot;)
+            continue
+        try:
+            msg_id = provider.send(to=job.phone, body=job.body, idem_key=job.idem_key)
+            db.mark(job.id, &quot;sent&quot;, provider_id=msg_id)
+        except provider.Throttled:
+            db.requeue(job.id, delay_s=30)
+        except provider.PermanentError as e:
+            db.mark(job.id, &quot;failed&quot;, reason=str(e))
+        time.sleep(1 / RATE_PER_SECOND)
+</code></pre>
+<p>The idempotency key (for example <code>order-&lt;id&gt;-shipped</code>) is what stops a retried job from texting a customer twice. Throughput on 10DLC depends on your registration, so read the number you were given and set the limit from it rather than guessing.</p>
+<h2>Step 4: treat delivery receipts as the truth</h2>
+<p>"Sent" only means the provider accepted the message. The delivery receipt webhook tells you whether a carrier delivered it, rejected it or could not reach the handset. Store every status change against the job, not just the last one, so you can explain what happened to a specific message a week later.</p>
+<pre><code class="language-python">FINAL = {&quot;delivered&quot;, &quot;undelivered&quot;, &quot;failed&quot;}
+
+def on_status_webhook(db, payload):
+    job = db.find_by_provider_id(payload[&quot;message_id&quot;])
+    if job is None:
+        return 200                                   # unknown id: acknowledge, log, move on
+    db.add_event(job.id, payload[&quot;status&quot;], payload.get(&quot;error_code&quot;))
+    if payload[&quot;status&quot;] in FINAL:
+        db.mark(job.id, payload[&quot;status&quot;])
+    return 200
+</code></pre>
+<p>Watch the error codes as a trend. A sudden rise in carrier filtering usually means message content drifted away from the registered campaign, or a link shortener the carriers distrust crept into a template.</p>
+<h2>Step 5: handle replies, STOP and HELP</h2>
+<p>Inbound messages arrive on a second webhook. STOP, UNSUBSCRIBE, CANCEL and similar keywords revoke consent immediately and get one confirmation message, then nothing more. HELP gets a short reply with the business name and how to opt out. Anything else is a real customer writing back, and it should land in front of a person or a chat agent with a human review queue behind it, never in a black hole.</p>
+<p>The rule I hold to is simple: an opt-out is processed before the next message in the queue is sent, not in a nightly batch.</p>
+<h2>Step 6: measure it</h2>
+<p>Four numbers tell you whether the pipeline is healthy: delivery rate, time from request to delivery, opt-out rate per template, and messages blocked for missing consent. The last one is the useful surprise. When it rises, some upstream system is collecting numbers without consent, and the pipeline caught it before a carrier did.</p>
+<p>On the projects where reminders and order updates moved from people sending messages by hand to this kind of pipeline, the time spent on that work dropped by more than 70%, measured as staff hours on messaging before and after over the same number of orders.</p>
+<h2>Common questions</h2>
+<h3>Do I need 10DLC registration for a small volume of messages?</h3>
+<p>If you send application-to-person messages from a standard US ten-digit number, yes. Unregistered traffic is increasingly filtered or blocked regardless of volume, so register even for a small pilot.</p>
+<h3>Can one campaign cover both reminders and promotions?</h3>
+<p>There are mixed-use campaign types, but I keep transactional and marketing traffic in separate campaigns with separate consent scopes. It keeps filtering problems in one stream from hurting the messages customers are waiting for.</p>
+<h3>Why use a database queue instead of a message broker?</h3>
+<p>For a few thousand messages a day, a PostgreSQL table with SKIP LOCKED is enough, easy to inspect and already backed up. A dedicated broker earns its place when volume or the number of consumers grows well beyond that.</p>
+<h3>What should happen when the provider is down?</h3>
+<p>Nothing visible to the customer. Jobs stay queued, the sender retries with a delay, and the ERP or store carries on. Alert a person only if the oldest queued job gets older than the promise you made to customers.</p>
+<nav class="pager" aria-label="More"><a href="./">&larr; All tutorials</a><a href="../services.html">Work with me &rarr;</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="topics"><a href="../booking.html"><strong>Book a session</strong></a> &middot; <a href="/#contact">Contact</a><br>What I help with: <a href="../zero-screen-erp/"><strong>Zero-Screen ERP</strong></a> &middot; <a href="../fractional-head-of-it-uae.html">Fractional Head of IT</a> &middot; <a href="../ai-automation-consultant-dubai.html">AI automation in operations</a> &middot; <a href="../manual-to-erp-and-ai-automation.html">Manual to ERP with AI</a> &middot; <a href="../erp-consultant-uae-manufacturing.html">ERP for UAE manufacturers</a> &middot; <a href="../odoo-erp-consultant-dubai.html">Odoo ERP consultant, Dubai</a> &middot; <a href="../ai-search-visibility-audit.html">AI search visibility audit</a> &middot; <a href="../senior-it-leadership-roles.html">Senior IT roles</a> &middot; <a href="../khaqan-shaheen-cv.html">CV</a> &middot; <a href="../glossary/">Glossary</a></div>
+    <div>Khaqan Shaheen, Director of IT & AI, Dubai. Written by me, no ghost-written numbers, quote with attribution.</div>
+    <div><a href="https://www.linkedin.com/in/webshaheen" rel="me">LinkedIn</a> &middot; <a href="https://sessionize.com/khaqan-shaheen/" rel="me">Speaker profile</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../press.html">Press kit</a></div>
+  </div>
+<p class="wrap"><a href="/privacy.html">Privacy and analytics</a></p>
+</footer>
+<script>
+(function () {
+  var n = document.querySelectorAll("[data-u][data-d],[data-href]");
+  for (var i = 0; i < n.length; i++) {
+    var e = n[i], h = e.getAttribute("data-href");
+    if (h) { e.setAttribute("href", h); continue; }
+    var a = e.getAttribute("data-u") + String.fromCharCode(64) + e.getAttribute("data-d");
+    if (e.tagName === "A") {
+      var s = e.getAttribute("data-s"), b = e.getAttribute("data-b"), q = [];
+      if (s) { q.push("subject=" + s); }
+      if (b) { q.push("body=" + b); }
+      e.setAttribute("href", "mailto:" + a + (q.length ? "?" + q.join("&") : ""));
+    }
+    if (e.getAttribute("data-show") === "1") { e.textContent = a; }
+  }
+})();
+</script>
+</body>
+</html>

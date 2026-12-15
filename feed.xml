@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://khaqanshaheen.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>An SMS pipeline on 10DLC: registration, consent and delivery receipts</title>
+    <link>https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html</link>
+    <guid>https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html</guid>
+    <pubDate>Tue, 15 Dec 2026 06:00:00 +0400</pubDate>
+    <description>How I build a business SMS pipeline on US 10DLC numbers: brand and campaign registration, consent and opt-out handling, a queue with throughput limits, and delivery receipts that tell you what actually reached the phone.</description>
+    <category>Tutorial</category>
+  </item>
+  <item>
     <title>Least privilege for AI agents that write to your ERP: the permission model I use</title>
     <link>https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html</link>
     <guid>https://khaqanshaheen.com/articles/least-privilege-for-ai-agents-that-write-to-your-erp.html</guid>
