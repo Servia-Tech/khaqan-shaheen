@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://khaqanshaheen.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks</title>
+    <link>https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html</link>
+    <guid>https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html</guid>
+    <pubDate>Tue, 22 Dec 2026 06:00:00 +0400</pubDate>
+    <description>How I connect a Shopify storefront to Odoo without duplicate orders or stock drift: verified webhooks, a PostgreSQL queue, SKU mapping, one-way inventory sync, clean refund handling and a nightly reconciliation job.</description>
+    <category>Tutorial</category>
+  </item>
+  <item>
     <title>An SMS pipeline on 10DLC: registration, consent and delivery receipts</title>
     <link>https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html</link>
     <guid>https://khaqanshaheen.com/tutorials/sms-10dlc-messaging-pipeline-registration-consent-and-delivery-receipts.html</guid>

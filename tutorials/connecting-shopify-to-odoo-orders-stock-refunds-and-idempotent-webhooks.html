@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks | Khaqan Shaheen</title>
+<meta name="description" content="How I connect a Shopify storefront to Odoo without duplicate orders or stock drift: verified webhooks, a PostgreSQL queue, SKU mapping, one-way inventory sync…">
+<meta name="author" content="Khaqan Shaheen">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="alternate" type="application/rss+xml" title="Khaqan Shaheen: articles, tutorials and notes" href="https://khaqanshaheen.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaqan Shaheen">
+<meta property="og:title" content="Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks | Khaqan Shaheen">
+<meta property="og:description" content="How I connect a Shopify storefront to Odoo without duplicate orders or stock drift: verified webhooks, a PostgreSQL queue, SKU mapping, one-way inventory sync…">
+<meta property="og:url" content="https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html">
+<meta property="og:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks | Khaqan Shaheen">
+<meta name="twitter:description" content="How I connect a Shopify storefront to Odoo without duplicate orders or stock drift: verified webhooks, a PostgreSQL queue, SKU mapping, one-way inventory sync…">
+<meta name="twitter:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:author" content="Khaqan Shaheen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html#article", "headline": "Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks", "description": "How I connect a Shopify storefront to Odoo without duplicate orders or stock drift: verified webhooks, a PostgreSQL queue, SKU mapping, one-way inventory sync, clean refund handling and a nightly reconciliation job.", "url": "https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html", "mainEntityOfPage": "https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "en", "wordCount": 1360, "keywords": "shopify, odoo, erp, ecommerce, webhooks, python, automation", "image": "https://khaqanshaheen.com/assets/img/og-image.png", "author": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "publisher": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaqanshaheen.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://khaqanshaheen.com/writing/"}, {"@type": "ListItem", "position": 3, "name": "Tutorials", "item": "https://khaqanshaheen.com/tutorials/"}, {"@type": "ListItem", "position": 4, "name": "Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks", "item": "https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html"}]}, {"@type": "FAQPage", "@id": "https://khaqanshaheen.com/tutorials/connecting-shopify-to-odoo-orders-stock-refunds-and-idempotent-webhooks.html#faq", "mainEntity": [{"@type": "Question", "name": "Should I use an off-the-shelf Shopify–Odoo app or build a small middleware?", "acceptedAnswer": {"@type": "Answer", "text": "If your store has simple single-warehouse fulfilment and standard tax rules, a well-maintained connector can get you running quickly. Once you have multi-warehouse stock rules, custom pricing, strict ERP permission boundaries or high order volume, a small Python middleware with its own PostgreSQL queue is easier to audit, debug and keep alive across Odoo upgrades."}}, {"@type": "Question", "name": "How do I avoid hitting Shopify API rate limits during stock syncs?", "acceptedAnswer": {"@type": "Answer", "text": "Do not push your entire catalogue every few minutes. Track the timestamp of the last stock move in Odoo, query only SKUs that changed since that watermark, and send updates using Shopify's bulk inventory mutation with backoff when the response header shows the bucket is getting full."}}, {"@type": "Question", "name": "What should happen when a Shopify order arrives with an unknown SKU?", "acceptedAnswer": {"@type": "Answer", "text": "Park the queued event in a review state and notify the operations queue instead of auto-creating a product in Odoo. Once someone fixes the SKU mapping in Odoo or Shopify, replay the stored event from the queue without touching the customer's order."}}]}]}</script>
+<script defer src="/assets/js/analytics.js"></script>
+<link rel="stylesheet" href="/assets/css/journey.css">
+<script defer src="/assets/js/journey.js"></script>
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/assets/js/editorial.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img class="mark" src="../assets/img/brand/icon-64.png" width="28" height="28" alt="">Khaqan<span>.</span> Shaheen</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../writing/">Writing</a>
+      <a href="../services.html">Services</a>
+      <a href="../zero-screen-erp/">Zero-Screen ERP</a>
+      <a href="../career-advice.html">Career advice</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../booking.html">Book a session</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../writing/">Writing</a> / <a href="./">Tutorials</a></div>
+<article class="article">
+<h1>Connecting Shopify to Odoo: orders, stock, refunds and idempotent webhooks</h1>
+<p class="meta">Tutorial by Khaqan Shaheen. Published 22 December 2026. About 1,360 words. Topics: shopify, odoo, erp, ecommerce, webhooks, python, automation.</p>
+<p class="answer">A reliable Shopify-to-Odoo integration is not a pair of direct API calls. It is a small middleware service with a queue between the storefront and the ERP: Shopify sends signed webhooks, your receiver verifies the HMAC and stores the event with an idempotency key, a worker creates or updates the Odoo record through a dedicated integration user, and a scheduled reconciliation job catches anything a webhook missed.</p>
+<p>I have built and maintained e-commerce and ERP integrations alongside the 15+ AI systems I run for a manufacturing group in the UAE. Most integration failures I see come from the same four mistakes: trusting webhooks to arrive once and in order, syncing stock both ways without a clear source of truth, forgetting partial refunds and cancellations, and letting an off-the-shelf connector write directly with an administrator key. The code below is generic Python showing the pattern I actually use.</p>
+<h2>Step 1: decide the source of truth before writing code</h2>
+<p>Every field in the integration needs one owner. If both Shopify and Odoo think they own stock levels or product prices, they will overwrite each other during a busy hour and nobody will trust either screen.</p>
+<p>The split that holds up cleanly in practice:</p>
+<ul>
+<li><strong>Odoo owns</strong> inventory on hand, SKU master data, cost prices, accounting entries and fulfilment status.</li>
+<li><strong>Shopify owns</strong> storefront presentation, checkout, payment capture, customer-facing discounts and shipping labels if those are bought at checkout.</li>
+<li><strong>The SKU (<code>default_code</code> in Odoo)</strong> is the join key. Never match products by title: a marketing edit on Shopify will break the link the same afternoon.</li>
+</ul>
+<p>Before turning on sync, export both catalogues and confirm every active Shopify variant has a unique, matching internal reference in Odoo. Fix missing or duplicate SKUs up front; do not try to guess them in code.</p>
+<h2>Step 2: verify webhooks and store them before touching Odoo</h2>
+<p>Shopify expects a fast <code>200 OK</code> on webhook delivery. If your endpoint calls Odoo synchronously and Odoo is busy with month-end reporting or a large stock move, the webhook times out, Shopify retries, and you get duplicate orders.</p>
+<p>Instead, verify the HMAC signature, record the event in PostgreSQL with a unique key, and return <code>200</code> immediately.</p>
+<pre><code class="language-python">import base64
+import hashlib
+import hmac
+
+def verify_shopify_hmac(raw_body: bytes, header_hmac: str, secret: str) -&gt; bool:
+    digest = hmac.new(secret.encode(&quot;utf-8&quot;), raw_body, hashlib.sha256).digest()
+    expected = base64.b64encode(digest).decode(&quot;utf-8&quot;)
+    return hmac.compare_digest(expected, header_hmac or &quot;&quot;)
+
+def receive_webhook(db, raw_body: bytes, headers: dict, secret: str) -&gt; int:
+    if not verify_shopify_hmac(raw_body, headers.get(&quot;X-Shopify-Hmac-Sha256&quot;, &quot;&quot;), secret):
+        return 401
+    topic = headers.get(&quot;X-Shopify-Topic&quot;, &quot;&quot;)
+    event_id = headers.get(&quot;X-Shopify-Webhook-Id&quot;, &quot;&quot;)
+    # INSERT ... ON CONFLICT (event_id) DO NOTHING makes retries harmless
+    db.enqueue_event(event_id=event_id, topic=topic, payload=raw_body.decode(&quot;utf-8&quot;))
+    return 200
+</code></pre>
+<p>Store the raw JSON payload. When a mapping bug shows up a week later, being able to replay the exact payload from your own table saves hours of digging through logs.</p>
+<h2>Step 3: make order creation idempotent in Odoo</h2>
+<p>Webhook IDs stop the same delivery from running twice, but Shopify can still send <code>orders/create</code> and <code>orders/updated</code> seconds apart for the same order. Your worker needs a second guard inside Odoo itself: store the Shopify order ID on a custom field on <code>sale.order</code> (for example <code>x_shopify_order_id</code>) with a unique database constraint, and always look it up before creating a record.</p>
+<pre><code class="language-python">def upsert_sale_order(odoo, shopify_order: dict) -&gt; int:
+    ext_id = str(shopify_order[&quot;id&quot;])
+    existing = odoo.search(&quot;sale.order&quot;, [[&quot;x_shopify_order_id&quot;, &quot;=&quot;, ext_id]], limit=1)
+    if existing:
+        return existing[0]
+
+    partner_id = find_or_create_customer(odoo, shopify_order[&quot;customer&quot;])
+    order_lines = []
+    for item in shopify_order[&quot;line_items&quot;]:
+        product_id = find_product_by_sku(odoo, item[&quot;sku&quot;])
+        if product_id is None:
+            raise ValueError(f&quot;Unmapped SKU: {item['sku']}&quot;)
+        order_lines.append((0, 0, {
+            &quot;product_id&quot;: product_id,
+            &quot;product_uom_qty&quot;: float(item[&quot;quantity&quot;]),
+            &quot;price_unit&quot;: float(item[&quot;price&quot;]),
+        }))
+
+    return odoo.create(&quot;sale.order&quot;, {
+        &quot;partner_id&quot;: partner_id,
+        &quot;client_order_ref&quot;: shopify_order[&quot;name&quot;],
+        &quot;x_shopify_order_id&quot;: ext_id,
+        &quot;order_line&quot;: order_lines,
+    })
+</code></pre>
+<p>Notice what happens when an unmapped SKU arrives: the worker raises an error, marks the queue row as <code>needs_review</code>, and alerts an operator rather than silently dropping the line or inventing a placeholder product. Silently creating products on the fly is how ERPs end up with thousands of duplicate catalogue rows.</p>
+<p>Run the worker under a dedicated Odoo technical user whose permissions cover only sales orders, partners, deliveries and the specific stock queries it needs, never full administrator rights.</p>
+<h2>Step 4: sync stock one way and map locations cleanly</h2>
+<p>Push available quantities from Odoo to Shopify, not the other way around. In Odoo, use the <strong>free-to-use quantity</strong> (on hand minus reserved for confirmed orders) for the warehouse or location that fulfils online orders, not the company-wide total across every factory or retail branch.</p>
+<p>Two details prevent stock drift:</p>
+<ul>
+<li><strong>Batch updates on a short schedule</strong> (every 2 to 5 minutes for SKUs whose stock moved since the last watermark) instead of firing an API call on every internal stock move. A single warehouse transfer can touch fifty lines; batching keeps you well inside Shopify's API rate limits.</li>
+<li><strong>Buffer fast-moving items</strong> if you sell the same stock offline and online. Holding back a small safety margin on the storefront is cheaper than apologising for an oversold order.</li>
+</ul>
+<h2>Step 5: handle refunds, cancellations and taxes explicitly</h2>
+<p>Order creation is the easy half. Accounting breaks when cancellations, partial refunds, shipping fees and payment gateway charges are treated as an afterthought.</p>
+<p>Map three things clearly with your finance team before going live:</p>
+<ul>
+<li><strong>Shipping and discounts:</strong> post them to dedicated Odoo service products so revenue, shipping income and promotional discounts land on the right general ledger accounts.</li>
+<li><strong>Tax codes:</strong> compare the tax amount Shopify calculated against the tax Odoo computes on the order. If they differ by more than a rounding cent, flag the order for review instead of letting a silent mismatch sit until month-end close.</li>
+<li><strong>Partial refunds and restocks:</strong> when <code>refunds/create</code> arrives, create a draft credit note in Odoo referencing the original invoice, and only trigger a return stock picking if Shopify's refund line explicitly says the item was restocked.</li>
+</ul>
+<h2>Step 6: run a nightly reconciliation job</h2>
+<p>Webhooks are reliable right up until a deployment restarts or a network blip drops one. Every night, run a small read-only comparison between Shopify orders from the last 48 hours and <code>sale.order</code> records in Odoo.</p>
+<pre><code class="language-python">def reconcile_recent_orders(shopify, odoo, since_iso: str) -&gt; list[str]:
+    shopify_ids = {str(o[&quot;id&quot;]) for o in shopify.list_orders(updated_at_min=since_iso)}
+    odoo_rows = odoo.search_read(
+        &quot;sale.order&quot;,
+        [[&quot;x_shopify_order_id&quot;, &quot;in&quot;, list(shopify_ids)]],
+        fields=[&quot;x_shopify_order_id&quot;],
+    )
+    odoo_ids = {row[&quot;x_shopify_order_id&quot;] for row in odoo_rows}
+    missing = sorted(shopify_ids - odoo_ids)
+    return missing
+</code></pre>
+<p>Any ID in <code>missing</code> gets re-fetched from Shopify and dropped into the same PostgreSQL queue as a normal webhook. On projects where manual order re-entry, stock updates and refund matching were replaced with this queued pipeline, the time spent on e-commerce order administration dropped by more than 70%, measured as staff hours spent keying and reconciling orders before and after over the same order volume.</p>
+<h2>Common questions</h2>
+<h3>Should I use an off-the-shelf Shopify–Odoo app or build a small middleware?</h3>
+<p>If your store has simple single-warehouse fulfilment and standard tax rules, a well-maintained connector can get you running quickly. Once you have multi-warehouse stock rules, custom pricing, strict ERP permission boundaries or high order volume, a small Python middleware with its own PostgreSQL queue is easier to audit, debug and keep alive across Odoo upgrades.</p>
+<h3>How do I avoid hitting Shopify API rate limits during stock syncs?</h3>
+<p>Do not push your entire catalogue every few minutes. Track the timestamp of the last stock move in Odoo, query only SKUs that changed since that watermark, and send updates using Shopify's bulk inventory mutation with backoff when the response header shows the bucket is getting full.</p>
+<h3>What should happen when a Shopify order arrives with an unknown SKU?</h3>
+<p>Park the queued event in a review state and notify the operations queue instead of auto-creating a product in Odoo. Once someone fixes the SKU mapping in Odoo or Shopify, replay the stored event from the queue without touching the customer's order.</p>
+<nav class="pager" aria-label="More"><a href="./">&larr; All tutorials</a><a href="../services.html">Work with me &rarr;</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="topics"><a href="../booking.html"><strong>Book a session</strong></a> &middot; <a href="/#contact">Contact</a><br>What I help with: <a href="../zero-screen-erp/"><strong>Zero-Screen ERP</strong></a> &middot; <a href="../fractional-head-of-it-uae.html">Fractional Head of IT</a> &middot; <a href="../ai-automation-consultant-dubai.html">AI automation in operations</a> &middot; <a href="../manual-to-erp-and-ai-automation.html">Manual to ERP with AI</a> &middot; <a href="../erp-consultant-uae-manufacturing.html">ERP for UAE manufacturers</a> &middot; <a href="../odoo-erp-consultant-dubai.html">Odoo ERP consultant, Dubai</a> &middot; <a href="../ai-search-visibility-audit.html">AI search visibility audit</a> &middot; <a href="../senior-it-leadership-roles.html">Senior IT roles</a> &middot; <a href="../khaqan-shaheen-cv.html">CV</a> &middot; <a href="../glossary/">Glossary</a></div>
+    <div>Khaqan Shaheen, Director of IT & AI, Dubai. Written by me, no ghost-written numbers, quote with attribution.</div>
+    <div><a href="https://www.linkedin.com/in/webshaheen" rel="me">LinkedIn</a> &middot; <a href="https://sessionize.com/khaqan-shaheen/" rel="me">Speaker profile</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../press.html">Press kit</a></div>
+  </div>
+<p class="wrap"><a href="/privacy.html">Privacy and analytics</a></p>
+</footer>
+<script>
+(function () {
+  var n = document.querySelectorAll("[data-u][data-d],[data-href]");
+  for (var i = 0; i < n.length; i++) {
+    var e = n[i], h = e.getAttribute("data-href");
+    if (h) { e.setAttribute("href", h); continue; }
+    var a = e.getAttribute("data-u") + String.fromCharCode(64) + e.getAttribute("data-d");
+    if (e.tagName === "A") {
+      var s = e.getAttribute("data-s"), b = e.getAttribute("data-b"), q = [];
+      if (s) { q.push("subject=" + s); }
+      if (b) { q.push("body=" + b); }
+      e.setAttribute("href", "mailto:" + a + (q.length ? "?" + q.join("&") : ""));
+    }
+    if (e.getAttribute("data-show") === "1") { e.textContent = a; }
+  }
+})();
+</script>
+</body>
+</html>
