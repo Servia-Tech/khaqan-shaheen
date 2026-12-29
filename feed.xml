@@ -7,6 +7,14 @@
   <language>en</language>
   <atom:link href="https://khaqanshaheen.com/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>Month-end close in Odoo: the checks, automations and lock dates I use</title>
+    <link>https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html</link>
+    <guid>https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html</guid>
+    <pubDate>Tue, 29 Dec 2026 06:00:00 +0400</pubDate>
+    <description>How I run a predictable month-end close in Odoo for a manufacturing business: a pre-close script that finds unposted entries and unreconciled bank lines, stock valuation checks, accrual drafts, a human sign-off step and lock dates that stop late edits.</description>
+    <category>Tutorial</category>
+  </item>
+  <item>
     <title>This week in AI agents, ERP &amp; digital transformation: 32 handpicked posts</title>
     <link>https://khaqanshaheen.com/articles/this-week-in-ai-agents-erp-and-digital-transformation-32-handpicked-posts-dec-23-2026.html</link>
     <guid>https://khaqanshaheen.com/articles/this-week-in-ai-agents-erp-and-digital-transformation-32-handpicked-posts-dec-23-2026.html</guid>

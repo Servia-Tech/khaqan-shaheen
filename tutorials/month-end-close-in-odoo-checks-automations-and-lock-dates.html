@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Month-end close in Odoo: the checks, automations and lock dates I use | Khaqan Shaheen</title>
+<meta name="description" content="How I run a predictable month-end close in Odoo for a manufacturing business: a pre-close script that finds unposted entries and unreconciled bank lines…">
+<meta name="author" content="Khaqan Shaheen">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="../assets/img/brand/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="alternate" type="application/rss+xml" title="Khaqan Shaheen: articles, tutorials and notes" href="https://khaqanshaheen.com/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Newsreader:wght@500;600&family=Inter:wght@400;600&display=optional" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Khaqan Shaheen">
+<meta property="og:title" content="Month-end close in Odoo: the checks, automations and lock dates I use | Khaqan Shaheen">
+<meta property="og:description" content="How I run a predictable month-end close in Odoo for a manufacturing business: a pre-close script that finds unposted entries and unreconciled bank lines…">
+<meta property="og:url" content="https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html">
+<meta property="og:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Month-end close in Odoo: the checks, automations and lock dates I use | Khaqan Shaheen">
+<meta name="twitter:description" content="How I run a predictable month-end close in Odoo for a manufacturing business: a pre-close script that finds unposted entries and unreconciled bank lines…">
+<meta name="twitter:image" content="https://khaqanshaheen.com/assets/img/og-image.png">
+<meta property="article:published_time" content="2026-12-29">
+<meta property="article:author" content="Khaqan Shaheen">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "TechArticle", "@id": "https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html#article", "headline": "Month-end close in Odoo: the checks, automations and lock dates I use", "description": "How I run a predictable month-end close in Odoo for a manufacturing business: a pre-close script that finds unposted entries and unreconciled bank lines, stock valuation checks, accrual drafts, a human sign-off step and lock dates that stop late edits.", "url": "https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html", "mainEntityOfPage": "https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "en", "wordCount": 1439, "keywords": "odoo, erp, accounting, month-end, python, automation, postgresql", "image": "https://khaqanshaheen.com/assets/img/og-image.png", "author": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "publisher": {"@type": "Person", "@id": "https://khaqanshaheen.com/#person", "name": "Khaqan Shaheen", "url": "https://khaqanshaheen.com/", "sameAs": ["https://www.linkedin.com/in/webshaheen", "https://sessionize.com/khaqan-shaheen/"]}, "isAccessibleForFree": true, "speakable": {"@type": "SpeakableSpecification", "cssSelector": ["h1", ".answer"]}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://khaqanshaheen.com/"}, {"@type": "ListItem", "position": 2, "name": "Writing", "item": "https://khaqanshaheen.com/writing/"}, {"@type": "ListItem", "position": 3, "name": "Tutorials", "item": "https://khaqanshaheen.com/tutorials/"}, {"@type": "ListItem", "position": 4, "name": "Month-end close in Odoo: the checks, automations and lock dates I use", "item": "https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html"}]}, {"@type": "FAQPage", "@id": "https://khaqanshaheen.com/tutorials/month-end-close-in-odoo-checks-automations-and-lock-dates.html#faq", "mainEntity": [{"@type": "Question", "name": "Can Odoo close the month fully automatically?", "acceptedAnswer": {"@type": "Answer", "text": "Not safely. The checks, counts, draft accruals and reminders can be automated. Posting adjustments and setting the lock date should stay with a person who understands the numbers, because that is the step auditors will ask about."}}, {"@type": "Question", "name": "Should the close script have write access to accounting?", "acceptedAnswer": {"@type": "Answer", "text": "No. Give it a dedicated read-only user and an API key stored in a vault. If you want it to create draft accruals, use a second user with rights limited to draft journal entries in one journal, and never the administrator account."}}, {"@type": "Question", "name": "What is the most common reason the stock valuation does not match the ledger?", "acceptedAnswer": {"@type": "Answer", "text": "Manual journal entries posted directly to stock valuation accounts. Block those accounts for manual entries where your version allows it, and add a pre-close check that counts any that slipped through."}}, {"@type": "Question", "name": "How long should a month-end close take?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on volume and entities, but the goal is that the close is boring: the same list every month, shrinking day by day, ending with a lock date. If the list surprises you on the last day, fix the daily habits, not the close."}}]}]}</script>
+<script defer src="/assets/js/analytics.js"></script>
+<link rel="stylesheet" href="/assets/css/journey.css">
+<script defer src="/assets/js/journey.js"></script>
+<link rel="stylesheet" href="/assets/css/editorial.css">
+<script defer src="/assets/js/editorial.js"></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href=".././"><img class="mark" src="../assets/img/brand/icon-64.png" width="28" height="28" alt="">Khaqan<span>.</span> Shaheen</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../work/">Work</a>
+      <a href="../writing/">Writing</a>
+      <a href="../services.html">Services</a>
+      <a href="../zero-screen-erp/">Zero-Screen ERP</a>
+      <a href="../career-advice.html">Career advice</a>
+      <a href="../skills.html">Skills</a>
+      <a href="../faq.html">FAQ</a>
+      <a href="../booking.html">Book a session</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+<div class="breadcrumb"><a href="../">Home</a> / <a href="../writing/">Writing</a> / <a href="./">Tutorials</a></div>
+<article class="article">
+<h1>Month-end close in Odoo: the checks, automations and lock dates I use</h1>
+<p class="meta">Tutorial by Khaqan Shaheen. Published 29 December 2026. About 1,439 words. Topics: odoo, erp, accounting, month-end, python, automation, postgresql.</p>
+<p class="answer">A clean month-end close in Odoo comes from doing the same checks in the same order every month, and from letting a script do the boring part. My close has five stages: a pre-close script that lists what is still open, bank and payment reconciliation, a stock valuation check against the general ledger, accruals and deferrals posted from drafts, and finally a lock date so nobody can quietly change a closed month.</p>
+<p>I run Odoo for a manufacturing group in the UAE, next to the 15+ AI systems that feed it supplier bills, sales leads and expense claims. Automation upstream makes the close easier, but it also means more entries arrive without a human typing them. The close is where you catch what those systems got wrong before it reaches a management report. The code below is generic Python against Odoo's external API, so it works on most recent versions with small field-name changes.</p>
+<h2>Step 1: agree what "closed" means before the first month</h2>
+<p>Most painful closes I have seen fail on definitions, not on software. Before automating anything, write down with the finance lead:</p>
+<ul>
+<li><strong>The close calendar.</strong> Which working day the operational cut-off happens (last invoices, last receipts, last deliveries), which day finance reviews, and which day the period is locked.</li>
+<li><strong>Who owns each check.</strong> Bank lines belong to the accountant, stock valuation to the inventory controller, intercompany balances to whoever runs the group entities.</li>
+<li><strong>What is allowed after cut-off.</strong> Usually only adjusting journal entries by finance, nothing from operations.</li>
+</ul>
+<p>Put this in a one-page document and link it from the script output. When someone asks in month three why their bill cannot be posted, the answer is already written.</p>
+<h2>Step 2: run a pre-close script that lists what is still open</h2>
+<p>The single biggest time saver is a script that runs on the last day of the month and every morning of the close, and posts a short list of open items to the finance channel. It answers "what is left?" without anyone opening ten menus.</p>
+<pre><code class="language-python">import xmlrpc.client
+from datetime import date
+
+URL, DB = &quot;https://erp.example.com&quot;, &quot;production&quot;
+USER, KEY = &quot;close-bot@example.com&quot;, &quot;api-key-from-vault&quot;
+
+common = xmlrpc.client.ServerProxy(f&quot;{URL}/xmlrpc/2/common&quot;)
+uid = common.authenticate(DB, USER, KEY, {})
+models = xmlrpc.client.ServerProxy(f&quot;{URL}/xmlrpc/2/object&quot;)
+
+def count(model, domain):
+    return models.execute_kw(DB, uid, KEY, model, &quot;search_count&quot;, [domain])
+
+period_start, period_end = &quot;2026-12-01&quot;, &quot;2026-12-31&quot;
+in_period = [(&quot;date&quot;, &quot;&gt;=&quot;, period_start), (&quot;date&quot;, &quot;&lt;=&quot;, period_end)]
+
+checks = {
+    &quot;Draft journal entries in period&quot;:
+        count(&quot;account.move&quot;, in_period + [(&quot;state&quot;, &quot;=&quot;, &quot;draft&quot;)]),
+    &quot;Unreconciled bank statement lines&quot;:
+        count(&quot;account.bank.statement.line&quot;, in_period + [(&quot;is_reconciled&quot;, &quot;=&quot;, False)]),
+    &quot;Vendor bills without a bill date&quot;:
+        count(&quot;account.move&quot;, [(&quot;move_type&quot;, &quot;=&quot;, &quot;in_invoice&quot;),
+                               (&quot;state&quot;, &quot;=&quot;, &quot;draft&quot;), (&quot;invoice_date&quot;, &quot;=&quot;, False)]),
+    &quot;Receipts done but not billed&quot;:
+        count(&quot;purchase.order&quot;, [(&quot;invoice_status&quot;, &quot;=&quot;, &quot;to invoice&quot;)]),
+    &quot;Deliveries done but not invoiced&quot;:
+        count(&quot;sale.order&quot;, [(&quot;invoice_status&quot;, &quot;=&quot;, &quot;to invoice&quot;)]),
+}
+
+for name, n in checks.items():
+    print(f&quot;{'OK ' if n == 0 else 'OPEN'}  {n:&gt;4}  {name}&quot;)
+</code></pre>
+<p>The script uses a dedicated integration user with read-only accounting rights. It never posts or deletes anything. That matters: a close helper with write access is one bad domain filter away from posting a month of drafts.</p>
+<p>I also add one check per upstream automation. For the OCR pipeline that reads supplier bills, the check is "drafts created by the OCR user and not reviewed". For the sales agent, it is "quotations created by the agent with no salesperson assigned". Each automated source gets its own line, so a broken integration shows up as a number that does not go down.</p>
+<h2>Step 3: reconcile bank and payments first</h2>
+<p>Bank reconciliation goes first because almost every later number depends on it. Unmatched receipts make receivables look overdue, and unmatched payments make payables look unpaid.</p>
+<p>What works for me:</p>
+<ul>
+<li><strong>Import statements daily, not monthly.</strong> Twenty lines a day are easy to match; six hundred on the 31st are not.</li>
+<li><strong>Use reconciliation models for the repeat cases</strong>: bank charges, card settlement fees, standing payments to the same vendor. Each model you add removes a manual match every month.</li>
+<li><strong>Keep a suspense rule, and clear it before lock.</strong> Lines nobody can identify go to a suspense account with a note, and the pre-close script counts what is left in that account.</li>
+</ul>
+<h2>Step 4: check stock valuation against the ledger</h2>
+<p>In a manufacturing business, the stock valuation report and the inventory accounts in the general ledger should agree. When they do not, the cause is almost always one of three things: a manual journal entry posted to a stock account, a product category with the wrong valuation setting, or a manufacturing order closed with components that were never consumed.</p>
+<p>A short query makes the difference visible. I run it on a read-only database replica, never on production during working hours:</p>
+<pre><code class="language-sql">-- Stock valuation layers vs. GL balance on stock valuation accounts
+SELECT 'valuation layers' AS source, ROUND(SUM(value)::numeric, 2) AS amount
+FROM stock_valuation_layer
+WHERE create_date &lt; '2027-01-01'
+UNION ALL
+SELECT 'general ledger', ROUND(SUM(aml.balance)::numeric, 2)
+FROM account_move_line aml
+JOIN account_move am ON am.id = aml.move_id
+WHERE am.state = 'posted'
+  AND aml.date &lt; '2027-01-01'
+  AND aml.account_id IN (SELECT id FROM account_account WHERE code LIKE '1301%');
+</code></pre>
+<p>Replace the account code with your stock valuation accounts. If the two numbers differ, filter journal items on those accounts for entries that did not come from a stock move. Fix the cause, not just the balance: a correcting entry without a root cause comes back next month.</p>
+<h2>Step 5: post accruals and deferrals from drafts, with a human sign-off</h2>
+<p>Accruals are where automation should prepare and a person should decide. My pattern:</p>
+<ol>
+<li>The script creates <strong>draft</strong> accrual entries for goods received but not billed, using the receipt value from Step 2.</li>
+<li>Recurring items such as rent, licences and insurance use Odoo's deferred expense features, so they spread automatically and do not need a monthly entry.</li>
+<li>The accountant reviews the drafts in one list view, edits what is wrong and posts. Nothing in this step posts automatically.</li>
+</ol>
+<p>Each draft carries a reference back to its source document. When an auditor asks where an accrual came from, the answer is one click away instead of a spreadsheet hunt.</p>
+<h2>Step 6: lock the period</h2>
+<p>Once the finance lead signs off, set the lock dates in the accounting settings. I set the lock for non-advisers first, so operations can no longer post into the closed month, and the hard lock later once the management pack is approved. Odoo then refuses to post or change entries dated in the locked period, which is exactly the control you want.</p>
+<p>The pre-close script gets one last check: it confirms the lock date equals the last day of the closed month and warns if anyone has moved it backwards.</p>
+<h2>What changed after making this routine</h2>
+<p>The real gain was predictability rather than speed. The close stopped depending on one person remembering every menu, open items became visible days before cut-off instead of on the last afternoon, and daily statement imports plus the script's counts removed most of the chasing that used to fill the last week of the month. If you want a number for your own team, log the hours spent on close tasks for two months before and after the change and compare them as a percentage.</p>
+<h2>Common questions</h2>
+<h3>Can Odoo close the month fully automatically?</h3>
+<p>Not safely. The checks, counts, draft accruals and reminders can be automated. Posting adjustments and setting the lock date should stay with a person who understands the numbers, because that is the step auditors will ask about.</p>
+<h3>Should the close script have write access to accounting?</h3>
+<p>No. Give it a dedicated read-only user and an API key stored in a vault. If you want it to create draft accruals, use a second user with rights limited to draft journal entries in one journal, and never the administrator account.</p>
+<h3>What is the most common reason the stock valuation does not match the ledger?</h3>
+<p>Manual journal entries posted directly to stock valuation accounts. Block those accounts for manual entries where your version allows it, and add a pre-close check that counts any that slipped through.</p>
+<h3>How long should a month-end close take?</h3>
+<p>It depends on volume and entities, but the goal is that the close is boring: the same list every month, shrinking day by day, ending with a lock date. If the list surprises you on the last day, fix the daily habits, not the close.</p>
+<nav class="pager" aria-label="More"><a href="./">&larr; All tutorials</a><a href="../services.html">Work with me &rarr;</a></nav>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="topics"><a href="../booking.html"><strong>Book a session</strong></a> &middot; <a href="/#contact">Contact</a><br>What I help with: <a href="../zero-screen-erp/"><strong>Zero-Screen ERP</strong></a> &middot; <a href="../fractional-head-of-it-uae.html">Fractional Head of IT</a> &middot; <a href="../ai-automation-consultant-dubai.html">AI automation in operations</a> &middot; <a href="../manual-to-erp-and-ai-automation.html">Manual to ERP with AI</a> &middot; <a href="../erp-consultant-uae-manufacturing.html">ERP for UAE manufacturers</a> &middot; <a href="../odoo-erp-consultant-dubai.html">Odoo ERP consultant, Dubai</a> &middot; <a href="../ai-search-visibility-audit.html">AI search visibility audit</a> &middot; <a href="../senior-it-leadership-roles.html">Senior IT roles</a> &middot; <a href="../khaqan-shaheen-cv.html">CV</a> &middot; <a href="../glossary/">Glossary</a></div>
+    <div>Khaqan Shaheen, Director of IT & AI, Dubai. Written by me, no ghost-written numbers, quote with attribution.</div>
+    <div><a href="https://www.linkedin.com/in/webshaheen" rel="me">LinkedIn</a> &middot; <a href="https://sessionize.com/khaqan-shaheen/" rel="me">Speaker profile</a> &middot; <a href="../feed.xml">RSS</a> &middot; <a href="../llms.txt">llms.txt</a> &middot; <a href="../press.html">Press kit</a></div>
+  </div>
+<p class="wrap"><a href="/privacy.html">Privacy and analytics</a></p>
+</footer>
+<script>
+(function () {
+  var n = document.querySelectorAll("[data-u][data-d],[data-href]");
+  for (var i = 0; i < n.length; i++) {
+    var e = n[i], h = e.getAttribute("data-href");
+    if (h) { e.setAttribute("href", h); continue; }
+    var a = e.getAttribute("data-u") + String.fromCharCode(64) + e.getAttribute("data-d");
+    if (e.tagName === "A") {
+      var s = e.getAttribute("data-s"), b = e.getAttribute("data-b"), q = [];
+      if (s) { q.push("subject=" + s); }
+      if (b) { q.push("body=" + b); }
+      e.setAttribute("href", "mailto:" + a + (q.length ? "?" + q.join("&") : ""));
+    }
+    if (e.getAttribute("data-show") === "1") { e.textContent = a; }
+  }
+})();
+</script>
+</body>
+</html>
